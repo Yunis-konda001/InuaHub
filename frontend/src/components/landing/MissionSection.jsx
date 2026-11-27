@@ -35,10 +35,7 @@ export default function MissionSection() {
             Talent is everywhere. <span className="bg-[linear-gradient(transparent_64%,var(--color-accent)_64%,var(--color-accent)_92%,transparent_92%)] [box-decoration-break:clone]">Opportunity should be too.</span>
           </h2>
           <p className="mt-5 text-ink-soft">
-            In Kakuma, secondary schools are overcrowded, learning materials are scarce, and only a tiny share of Form 4
-            candidates score the C+ needed for university entry. Girls face extra barriers. After school, students
-            still struggle to find trusted scholarships, mentorship guidance, prepare documents, refugee-friendly tailored video tutorials and avoid fake “award” messages — often with
-            only a phone and slow internet.
+          In Kakuma, secondary schools are overcrowded, learning materials are scarce, and only 2% of Form 4 candidates score the C+ needed for university entry. Girls face extra barriers, making up just 24% of secondary enrollment. Yet even those few who qualify are stuck: they compete for a handful of local scholarships, with some students waiting up to five years without securing one. Limited exposure means they struggle to find trusted opportunities or alumni willing to offer mentorship. Many lack personal phones or laptops, making document management a nightmare. There are no refugee-friendly tutorials to guide them through specific university applications, and even getting recommendation letters from teachers remains a major hurdle.
           </p>
           <p className="mt-4 text-ink-soft">
           InuaHub is built for that reality. You get mentors who have already won scholarships and can guide you through the same process, a private document vault that keeps everything in one place, scholarship matching based on your KCSE scores, an AI helper available any time you need it, refugee-friendly video tutorials that walk through the full application process for every listed scholarship, fellowships and summits if that path fits you, and recommendation letters made simpler than ever.

@@ -13,7 +13,7 @@
     {
       "icon": "🗂️",
       "title": "Scan your documents once",
-      "body": "Scan your ID, S4–S6 reports and diploma as clear PDFs. Save them in your InuaHub vault so every application is faster."
+      "body": "Scan your ID, F1-F4 reports and KCSE certificate as clear PDFs. Save them in your InuaHub vault so every application is faster."
     },
     {
       "icon": "✍️",
@@ -28,7 +28,7 @@
     {
       "icon": "📧",
       "title": "Use a professional email",
-      "body": "Create an address with your name, like aline.uwase@gmail.com. Check it often: universities reply by email."
+      "body": "Create an address with your name, like yunis.komi@gmail.com. Check it often: universities reply by email."
     },
     {
       "icon": "🧾",
@@ -48,7 +48,7 @@
     },
     {
       "question": "Who can use InuaHub?",
-      "answer": "InuaHub is made for young people who finished secondary school (S4, S5 or S6) in Rwanda or elsewhere in Africa, and for refugee and displaced youth. Anyone can learn from the courses."
+      "answer": "InuaHub is made for young people who finished secondary school in Kakuma refugee cam and kalobeyei, and for refugee and displaced youth. Everyone is welcome to learn from the courses."
     },
     {
       "question": "Do I need to be a refugee to use InuaHub?",
@@ -71,8 +71,8 @@
       "answer": "Yes. InuaHub is designed for phones and slow connections. Pages load in small pieces and lessons are mostly text, with an option to listen."
     },
     {
-      "question": "Is the InuaHub English certificate accepted instead of IELTS or TOEFL?",
-      "answer": "Most scholarships require an official English test. A few accept other proof of English. Your InuaHub certificate shows your progress, but always check what each scholarship accepts."
+      "question": "Does InuaHub provide an English certificate accepted instead of IELTS, DET, or TOEFL?",
+      "answer": "No, most scholarships require an official English test."
     },
     {
       "question": "How can I become a mentor?",

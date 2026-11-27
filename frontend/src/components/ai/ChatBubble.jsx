@@ -4,7 +4,7 @@ import { Maximize2, RotateCcw, X } from 'lucide-react';
 import ChatPanel, { AiAvatar, clearGuestChat } from './ChatPanel';
 import { useAuth } from '../../context/AuthContext';
 
-// Floating InuaHub AI button, bottom-right, on dashboards and public pages. Free for everyone.
+// Floating widget InuaHub AI button, bottom-right, on dashboards and public pages. Free for everyone.
 // `className` places it (public pages put it below the share / back-to-top buttons).
 export default function ChatBubble({ className = 'right-4 bottom-20 md:bottom-6' }) {
   const { user } = useAuth();

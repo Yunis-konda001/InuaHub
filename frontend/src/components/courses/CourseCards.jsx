@@ -8,6 +8,7 @@ import { plainText } from '../../utils/sanitize';
 // Course cards for the public Courses page (style idea from the reference theme):
 // white card, rounded photo with a yellow "Free" badge, a round subject icon on the photo's edge,
 // title, and a footer with the number of lessons and a "View details" link.
+// The courses are free and are available 24/7.
 const SUBJECT = {
   english: { label: 'English', Icon: BookOpen, band: 'bg-brand' },
   computer: { label: 'Computer skills', Icon: Laptop, band: 'bg-green' },

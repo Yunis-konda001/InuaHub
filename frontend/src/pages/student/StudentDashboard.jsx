@@ -67,7 +67,7 @@ export default function StudentDashboard() {
             </div>
           ) : (
             <div className="mt-5 rounded-xl bg-brand-soft p-4 flex flex-col sm:flex-row sm:items-center gap-4">
-              <p className="flex-1">{d.overall.completed ? 'Pick your next course.' : 'Start with “Reading & Comprehension” — it is the first step for everyone.'}</p>
+              <p className="flex-1">{d.overall.completed ? 'Pick your next course.' : 'Start with “Writing for Scholarships” — learn to write a personal statement that sounds like you.'}</p>
               <Button to="/courses">Browse courses</Button>
             </div>
           )}

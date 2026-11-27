@@ -1,120 +1,135 @@
 [
   {
-    "slug": "english-reading",
+    "slug": "english-scholarship-writing",
     "category": "english",
-    "track": "A",
-    "level": "Beginner",
-    "title": "Reading & Comprehension",
-    "description": "Learn English sounds and common words, then read sentences, paragraphs, instructions and scholarship pages with confidence.",
+    "track": "E",
+    "level": "Intermediate",
+    "title": "Writing for Scholarships",
+    "description": "Write a personal statement that sounds like you — plus motivation letters, professional emails and recommendation requests for university and scholarship applications.",
+    "skills": ["Writing", "Scholarship applications", "Personal statement"],
     "lessons": [
       {
-        "title": "The Alphabet and Phonics",
-        "summary": "Sounds of English letters and common combinations",
-        "content": "<p>English has <strong>26 letters</strong>. But it has more than 40 sounds. This is why English spelling can feel hard. Do not worry. We will learn step by step.</p><h3>Vowels</h3><p>Five letters are vowels: <strong>a, e, i, o, u</strong>. Every English word has at least one vowel sound.</p><ul><li><strong>a</strong> as in <em>bag</em></li><li><strong>e</strong> as in <em>bed</em></li><li><strong>i</strong> as in <em>sit</em></li><li><strong>o</strong> as in <em>hot</em></li><li><strong>u</strong> as in <em>cup</em></li></ul><h3>Letter pairs</h3><p>Some letters make one new sound when they are together:</p><ul><li><strong>sh</strong> as in <em>shop</em></li><li><strong>ch</strong> as in <em>chair</em></li><li><strong>th</strong> as in <em>think</em> and <em>this</em></li><li><strong>ph</strong> sounds like <strong>f</strong>, as in <em>phone</em></li></ul><p><strong>Tip:</strong> Kinyarwanda and Swahili are read the way they are written. English is not always like that. Listen to words, then say them out loud.</p>",
+        "title": "What Scholarship Committees Look For",
+        "summary": "Understand how applications are judged",
+        "content": "<p>Scholarship committees read hundreds of applications. They are not looking for perfect English. They want to understand <strong>who you are</strong>, <strong>what you want to study</strong>, and <strong>why it matters</strong>.</p><h3>What they usually check</h3><ul><li><strong>Your story</strong> — where you come from (for example Kakuma or Kalobeyei) and what shaped you</li><li><strong>Your goals</strong> — a clear study plan and how it helps your community</li><li><strong>Your effort</strong> — school results, activities, and responsibility you have carried</li><li><strong>Fit</strong> — why <em>this</em> scholarship or university matches you</li></ul><h3>What does not help</h3><ul><li>Copying someone else’s letter</li><li>Using only big words without a real story</li><li>Saying “I have always loved science” with no example</li></ul><p><strong>Tip:</strong> One real moment from your life is stronger than a general sentence.</p>",
         "quiz": [
           {
-            "question": "How many letters are in the English alphabet?",
-            "options": [
-              "24",
-              "26",
-              "40",
-              "52"
-            ],
-            "answer": "26",
-            "explanation": "English has 26 letters, but more than 40 sounds."
+            "question": "What do scholarship committees want most from your writing?",
+            "options": ["Perfect grammar only", "Who you are, what you want to study, and why it matters", "A list of every subject you took", "A long copy of the scholarship website"],
+            "answer": "Who you are, what you want to study, and why it matters",
+            "explanation": "Committees want a clear, honest story — not perfect English alone."
           },
           {
-            "question": "Which of these is a vowel?",
-            "options": [
-              "b",
-              "t",
-              "o",
-              "s"
-            ],
-            "answer": "o",
-            "explanation": "The vowels are a, e, i, o and u."
-          },
-          {
-            "question": "In the word 'phone', the letters 'ph' sound like…",
-            "options": [
-              "p",
-              "h",
-              "f",
-              "v"
-            ],
-            "answer": "f",
-            "explanation": "'ph' makes an 'f' sound, as in phone and photo."
+            "question": "Which opening is usually stronger?",
+            "options": ["I have always loved science.", "A real moment from your life that led to your goal", "Please give me this scholarship.", "I am the best student in my school."],
+            "answer": "A real moment from your life that led to your goal",
+            "explanation": "A real moment helps the reader see you as a person."
           }
         ]
       },
       {
-        "title": "Basic Vocabulary",
-        "summary": "The most common English words, with audio",
-        "content": "<p>About <strong>100 words</strong> make up half of everything people write in English. If you know them well, reading becomes much easier.</p><h3>Words you will see everywhere</h3><p><em>the, a, an, and, is, are, was, to, of, in, for, on, with, you, I, we, they, have, do, can, will</em></p><h3>Words for applications</h3><ul><li><strong>apply</strong> — to ask formally for something, like a place at a university</li><li><strong>deadline</strong> — the last day you can do something</li><li><strong>eligible</strong> — allowed to apply because you meet the rules</li><li><strong>requirement</strong> — something you must have or do</li><li><strong>submit</strong> — to send your finished work or form</li></ul><p><strong>Practice:</strong> Write each word in a notebook. Write one sentence with it. For example: <em>The deadline is 30 March.</em></p>",
+        "title": "The Personal Statement",
+        "summary": "Purpose, structure, dos and don'ts",
+        "content": "<p>A <strong>personal statement</strong> is a short essay about you. It is not a CV and it is not a copy of your school report.</p><h3>A simple structure</h3><ol><li><strong>Start</strong> with a real moment or challenge</li><li><strong>Connect</strong> that moment to what you want to study</li><li><strong>Show</strong> what you have done (study group, leadership, helping others)</li><li><strong>End</strong> with your goal and why this programme fits</li></ol><h3>Do</h3><ul><li>Use simple, clear English</li><li>Answer the exact question they ask</li><li>Be honest about Kakuma / Kalobeyei life if it shaped you</li></ul><h3>Don’t</h3><ul><li>Copy a friend’s statement</li><li>Invent achievements</li><li>Ignore the word limit</li></ul>",
         "quiz": [
           {
-            "question": "What does 'deadline' mean?",
-            "options": [
-              "The first day to apply",
-              "The last day you can do something",
-              "A type of scholarship",
-              "A school report"
-            ],
-            "answer": "The last day you can do something",
-            "explanation": "A deadline is the final day. After it, you cannot apply."
+            "question": "A personal statement is mainly…",
+            "options": ["A list of all your grades", "A short essay about who you are and your goals", "A letter asking for money", "Your school leaving certificate"],
+            "answer": "A short essay about who you are and your goals",
+            "explanation": "It tells your story and your plan."
           },
           {
-            "question": "If you are 'eligible', you…",
-            "options": [
-              "meet the rules to apply",
-              "have already won",
-              "must pay money",
-              "cannot apply"
-            ],
-            "answer": "meet the rules to apply",
-            "explanation": "Eligible means you are allowed to apply because you meet the rules."
-          },
-          {
-            "question": "Choose the correct sentence.",
-            "options": [
-              "I submit my form yesterday.",
-              "I submitted my form yesterday.",
-              "I submitting my form yesterday.",
-              "I submits my form yesterday."
-            ],
-            "answer": "I submitted my form yesterday.",
-            "explanation": "'Yesterday' is in the past, so we use the past tense: submitted."
+            "question": "Before you finish writing, you should…",
+            "options": ["Ignore the prompt", "Read the prompt again and check you answered it", "Add as many big words as possible", "Copy text from the internet"],
+            "answer": "Read the prompt again and check you answered it",
+            "explanation": "Committees notice when you ignore their question."
           }
         ]
       },
       {
-        "title": "Reading Short Sentences",
-        "summary": "Simple subject-verb-object structure"
+        "title": "Writing Your Personal Statement",
+        "summary": "Guided template with prompts — make it sound like you",
+        "content": "<p>Use this template. Replace the brackets with your own words. Keep your voice — write like you speak, then edit.</p><h3>Paragraph 1 — A real moment</h3><p><em>[Describe one moment: a problem in your community, a teacher who helped you, a responsibility you carried in Kakuma or Kalobeyei.]</em></p><h3>Paragraph 2 — Your plan</h3><p><em>I want to study [subject] because [clear reason]. For example: “I want to study civil engineering so I can design safer roads in rural areas.”</em></p><h3>Paragraph 3 — Show, don’t only tell</h3><p><em>Instead of “I am a leader,” write what you did: “I organised a study group of twelve students and we met every Saturday for a year.”</em></p><h3>Paragraph 4 — Why this scholarship / university</h3><p><em>This programme fits me because [specific reason from their website]. After my studies I want to [how you will give back].</em></p><h3>Edit checklist</h3><ul><li>Read it out loud</li><li>Remove repeated sentences</li><li>Ask a teacher or mentor to read it</li><li>You can also paste a draft into InuaHub AI for feedback</li></ul>",
+        "quiz": [
+          {
+            "question": "“I am a hardworking student” is weak because…",
+            "options": ["It is too short", "It tells without showing a real example", "Committees hate the word hardworking", "It must be in Kiswahili"],
+            "answer": "It tells without showing a real example",
+            "explanation": "Show what you did, don’t only label yourself."
+          },
+          {
+            "question": "Which sentence is more specific?",
+            "options": ["I want to help my country.", "I want to study nursing so I can improve maternal health services in Kakuma.", "I love helping people.", "Education is important."],
+            "answer": "I want to study nursing so I can improve maternal health services in Kakuma.",
+            "explanation": "Specific goals are easier for committees to believe and remember."
+          }
+        ]
       },
       {
-        "title": "Reading Short Paragraphs",
-        "summary": "Topic sentence and supporting details"
+        "title": "The Motivation Letter",
+        "summary": "How it differs from a personal statement",
+        "content": "<p>Some scholarships ask for a <strong>motivation letter</strong> instead of (or as well as) a personal statement.</p><h3>Difference in simple words</h3><ul><li><strong>Personal statement</strong> — more about your life story and growth</li><li><strong>Motivation letter</strong> — more about why you chose <em>this</em> programme and how you will use it</li></ul><p>Both must still sound like you. Never copy a template without changing it.</p><h3>Useful points to include</h3><ul><li>Why this university or scholarship</li><li>Which course you chose and why</li><li>How your Form 4 / KCSE path prepared you</li><li>What you will do after you graduate</li></ul>",
+        "quiz": [
+          {
+            "question": "A motivation letter focuses more on…",
+            "options": ["Only your childhood", "Why this programme fits you and how you will use it", "Your parents’ jobs only", "Copying the university brochure"],
+            "answer": "Why this programme fits you and how you will use it",
+            "explanation": "Motivation letters emphasise fit and future plans."
+          }
+        ]
       },
       {
-        "title": "Understanding Instructions",
-        "summary": "Reading how-to and application texts"
+        "title": "Writing a Motivation Letter",
+        "summary": "Guided template",
+        "content": "<p>Try this short structure (about 400–600 words unless they give another limit):</p><ol><li><strong>Greeting</strong> — Dear Scholarship Committee / Dear Admissions Team,</li><li><strong>Who you are</strong> — Form 4 leaver from Kakuma / Kalobeyei; what you want to study</li><li><strong>Why this programme</strong> — 2–3 specific reasons from their official page</li><li><strong>Evidence</strong> — one school result highlight + one activity or responsibility</li><li><strong>Closing</strong> — thank them; say you are ready to learn and give back</li></ol><p>Save your letter as a PDF with a clear name, like <em>YourName-Motivation-Letter.pdf</em>.</p>",
+        "quiz": [
+          {
+            "question": "Before you write “why this programme”, you should…",
+            "options": ["Guess", "Read the official scholarship or university page", "Ask a stranger on WhatsApp for a full letter", "Leave that paragraph empty"],
+            "answer": "Read the official scholarship or university page",
+            "explanation": "Specific reasons must come from the real programme."
+          }
+        ]
       },
       {
-        "title": "Reading Academic Texts",
-        "summary": "University website content and scholarship pages"
+        "title": "Email Etiquette",
+        "summary": "Writing to a university admissions office",
+        "content": "<p>When you email a university or scholarship office, keep it short and polite.</p><h3>Good email checklist</h3><ul><li>Clear subject line: <em>Question about 2027 undergraduate application — Your Name</em></li><li>Polite greeting</li><li>Who you are in one sentence</li><li>One clear question</li><li>Thank you + full name + phone/email</li></ul><h3>Avoid</h3><ul><li>ALL CAPS</li><li>Slang only your friends understand</li><li>Sending the same email five times in one day</li></ul>",
+        "quiz": [
+          {
+            "question": "A strong subject line should…",
+            "options": ["Say only “Help”", "Clearly state your topic and your name", "Be empty", "Contain only emojis"],
+            "answer": "Clearly state your topic and your name",
+            "explanation": "Busy offices open clear subjects first."
+          }
+        ]
       },
       {
-        "title": "Comprehension Strategies",
-        "summary": "Identifying main idea, inference, context clues"
+        "title": "Asking for a Letter of Recommendation",
+        "summary": "Email templates",
+        "content": "<p>Ask teachers early — at least <strong>four weeks</strong> before the deadline when you can.</p><h3>What to give your teacher</h3><ul><li>The scholarship or university name</li><li>The deadline</li><li>Your goals in 3–4 sentences</li><li>Anything they might mention (class performance, leadership, attendance)</li></ul><h3>On InuaHub</h3><p>Go to <strong>Profile → Letters → Ask a teacher</strong>. Your teacher gets an email link to upload the letter without creating an account. The letter is saved in your document vault.</p>",
+        "quiz": [
+          {
+            "question": "When should you ask for a recommendation letter?",
+            "options": ["The night before the deadline", "At least about four weeks before the deadline when possible", "After you are rejected", "Never — committees do not read letters"],
+            "answer": "At least about four weeks before the deadline when possible",
+            "explanation": "Teachers need time to write a strong letter."
+          }
+        ]
       },
       {
-        "title": "Practice Passage + Final Quiz",
-        "summary": "Put all your reading skills together"
+        "title": "Full Draft Review",
+        "summary": "Check your draft before you submit",
+        "content": "<p>Before you submit any personal statement or motivation letter, do a full review.</p><h3>Final checklist</h3><ul><li>Does it answer their exact question?</li><li>Does it sound like you (not a copied template)?</li><li>Is there one clear goal?</li><li>Did you show examples, not only labels?</li><li>Did you check spelling and names of the university?</li><li>Is it within the word limit?</li></ul><p>Paste your draft into <strong>InuaHub AI</strong> and ask for feedback, or share it with a mentor who has won a scholarship. Then edit once more and save the final PDF in your vault.</p>",
+        "quiz": [
+          {
+            "question": "The last step before submitting should include…",
+            "options": ["Changing your story completely", "Checking the prompt, examples, spelling and word limit", "Deleting your backup copy", "Paying someone who guarantees admission"],
+            "answer": "Checking the prompt, examples, spelling and word limit",
+            "explanation": "A careful review protects you from small mistakes that hurt strong applications."
+          }
+        ]
       }
-    ],
-    "skills": [
-      "Reading",
-      "Grammar & vocabulary"
     ]
   }
 ]

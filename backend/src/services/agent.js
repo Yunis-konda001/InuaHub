@@ -304,7 +304,7 @@ async function basicAnswer(text, ctx) {
   }
   if (student && /(my )?(progress|next lesson|where (was|am) i|my courses|my learning)/.test(t)) {
     const r = await run('my_progress');
-    if (!r.coursesStarted.length) return 'You have not started a course yet. A good first step is [Reading & Comprehension](/courses/english-reading) or [Introduction to Computers](/courses/computer-intro). All courses are free!';
+    if (!r.coursesStarted.length) return 'You have not started a course yet. A good first step is [Writing for Scholarships](/courses/english-scholarship-writing) — it helps you write a personal statement that sounds like you. All courses are free!';
     return `Here is your progress:\n\n${r.coursesStarted.map((c) => `- **${c.course}**: ${c.completedLessons} of ${c.totalLessons} lessons (${c.percent}%)${c.nextLesson ? ` — next: [${c.nextLesson.title}](${c.nextLesson.link})` : ' — finished!'}`).join('\n')}`;
   }
   if (student && /saved/.test(t)) {

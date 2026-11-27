@@ -2,7 +2,7 @@
   { "key": "first_step", "icon": "🌱", "name": "First Step", "description": "Complete your first lesson", "triggerEvent": "lesson_completed:1" },
   { "key": "streak_7", "icon": "🔥", "name": "7-Day Streak", "description": "Study 7 days in a row", "triggerEvent": "streak:7" },
   { "key": "streak_30", "icon": "🔥", "name": "30-Day Streak", "description": "Study 30 days in a row", "triggerEvent": "streak:30" },
-  { "key": "english_starter", "icon": "📖", "name": "English Starter", "description": "Complete English Sub-Course A", "triggerEvent": "course_completed:english-reading" },
+  { "key": "english_starter", "icon": "📖", "name": "English Starter", "description": "Complete Writing for Scholarships", "triggerEvent": "course_completed:english-scholarship-writing" },
   { "key": "writer", "icon": "✍️", "name": "Writer", "description": "Complete English Sub-Course B", "triggerEvent": "course_completed:english-writing-basics" },
   { "key": "essay_master", "icon": "📝", "name": "Essay Master", "description": "Complete English Sub-Course C", "triggerEvent": "course_completed:english-essays" },
   { "key": "speaker", "icon": "🎤", "name": "Speaker", "description": "Complete English Sub-Course D", "triggerEvent": "course_completed:english-speaking" },

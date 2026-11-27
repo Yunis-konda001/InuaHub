@@ -20,7 +20,7 @@
 
 ### Demo task
 
-1. Open **Courses** → start **Reading & Comprehension**.
+1. Open **Courses** → start **Writing for Scholarships** (personal statement).
 2. Open **Scholarships** → browse the listed opportunities and save one.
 3. Open **Next step / See your options** → enter sample Form 4 / KCSE grades.
 4. Open **Profile → Letters** → see how to ask a teacher for a recommendation letter.
@@ -79,7 +79,7 @@ Email verification is off in development (`REQUIRE_EMAIL_VERIFICATION=false`).
 
 ## What works today
 
-- Free English course (Reading & Comprehension) with lessons and quizzes
+- Free course: **Writing for Scholarships** (personal statement, motivation letters, emails)
 - Scholarship list (~5 seeded) with save / readiness helpers
 - KCSE / Form 4 “See your options” tool → universities and colleges
 - Document vault and recommendation-letter requests

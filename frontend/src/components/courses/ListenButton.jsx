@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Square, Volume2 } from 'lucide-react';
 
 // Reads the lesson aloud with the browser's built-in text-to-speech (no download needed).
+// The button is used to listen to the lesson aloud.
 export default function ListenButton({ getText }) {
   const [speaking, setSpeaking] = useState(false);
   const supported = typeof window !== 'undefined' && 'speechSynthesis' in window;

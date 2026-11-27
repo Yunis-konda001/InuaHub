@@ -1,3 +1,4 @@
+// FeedbackContext is used to manage the feedback state of the user.
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { CircleAlert, CircleCheck, Info, TriangleAlert, X } from 'lucide-react';
 

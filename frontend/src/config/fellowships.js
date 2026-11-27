@@ -1,6 +1,7 @@
+// Curated fellowships, summits and leadership opportunities (public tools page). These are the opportunities that are available to students in Kakuma and Kalobeyei.
 // Curated fellowships, summits and leadership opportunities (public tools page).
 export const FELLOWSHIPS_DISCLAIMER =
-  "This list is a curated collection of high-quality opportunities that have been personally experienced by our team or recommended to us. While we believe these resources can be valuable, we do not officially endorse or guarantee their accuracy, availability, or suitability. We encourage applicants to conduct their own research and due diligence before applying.";
+  "This list is a curated collection of high-quality opportunities that have been personally experienced recommended to us. While we believe these resources can be valuable, we do not officially endorse or guarantee their accuracy, availability, or suitability. We encourage applicants to conduct their own research and due diligence before applying.";
 
 export const FELLOWSHIPS = [
   { id: 1, name: "1 Hotels Fellowship at E2", url: "https://e2.org/fellowship/" },

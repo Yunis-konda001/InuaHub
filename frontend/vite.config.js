@@ -6,7 +6,7 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
     port: 5173,
-    // Send /api calls to the Express server so cookies and CORS just work in development.
+    // Send /api calls to the Express server so cookies and CORS just work in development the process.
     proxy: { '/api': 'http://localhost:3000' },
   },
 });

@@ -1,3 +1,4 @@
+// Upload button for audio, PDF, Word, PowerPoint, Excel, images; 25 MB at most.
 import { useRef, useState } from 'react';
 import { Upload } from 'lucide-react';
 import { Spinner } from '../ui';

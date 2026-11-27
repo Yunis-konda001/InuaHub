@@ -1,3 +1,4 @@
+// Filter panel for scholarships, universities, colleges, courses, etc.
 import { useEffect, useId, useRef, useState } from 'react';
 import { ChevronDown, Search, SlidersHorizontal, X } from 'lucide-react';
 

@@ -1,3 +1,4 @@
+// The tutorials are the different videos that are available to the users.
 // Full application tutorial videos (YouTube). More will be added over time.
 export const APPLICATION_TUTORIALS = [
   {

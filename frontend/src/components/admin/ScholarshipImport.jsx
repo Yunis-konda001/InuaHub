@@ -1,3 +1,5 @@
+// "Import from the official page": InuaHub reads the page and fills in the scholarship form.
+// The admin checks every field before saving; imported listings start hidden from the website.
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ExternalLink, Link2, Sparkles, TriangleAlert } from 'lucide-react';

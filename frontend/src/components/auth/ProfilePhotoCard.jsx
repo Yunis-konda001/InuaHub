@@ -6,6 +6,7 @@ import { useAuth } from '../../context/AuthContext';
 import { api, errorMessage } from '../../services/api';
 
 // Change or remove the profile photo (Profile page).
+// The profile photo is optional and is used to identify the user.
 export default function ProfilePhotoCard() {
   const { user, setUser } = useAuth();
   const [file, setFile] = useState(null);

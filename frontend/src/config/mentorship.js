@@ -9,7 +9,7 @@ export const SCHOLARSHIP_PATHWAYS = [
   'Windle International / Trust',
   'Borderless Higher Education (BHER)',
   'Connected / online learning programmes',
-  'Kenyan university & TVET admissions',
+  'Kenyan university',
   'Other refugee scholarships',
 ];
 

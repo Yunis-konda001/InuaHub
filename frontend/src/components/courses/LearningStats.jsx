@@ -1,3 +1,4 @@
+// My Learning space: lessons finished per week (bar chart, last 8 weeks) and quiz history table.
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BarChart3, ListChecks } from 'lucide-react';

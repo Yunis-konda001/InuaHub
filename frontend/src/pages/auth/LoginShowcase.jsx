@@ -44,7 +44,7 @@ export default function LoginShowcase() {
 
           <figure className="absolute left-[6%] top-[18%] w-[42%] aspect-square rounded-full overflow-hidden border-[3px] border-white shadow-xl bg-[#E8F5EC]">
             <img
-              src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=400&q=70"
+              src="/photos/student-portrait.jfif"
               alt=""
               className="w-full h-full object-cover"
               loading="lazy"
@@ -52,7 +52,7 @@ export default function LoginShowcase() {
           </figure>
           <figure className="absolute right-[4%] bottom-[16%] w-[46%] aspect-square rounded-full overflow-hidden border-[3px] border-white shadow-xl bg-[#FFF6D6]">
             <img
-              src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=400&q=70"
+              src="/photos/graduation.jpeg"
               alt=""
               className="w-full h-full object-cover"
               loading="lazy"

@@ -1,6 +1,7 @@
 import VoiceInputButton from '../ui/VoiceInput';
 // One question for students (lesson quiz or final exam). Types: single, multiple, true_false, short.
 // value: string (or string[] for "multiple"). result (after checking): { correct, correctAnswers?, correctAnswer?, explanation? }
+// The question is used to ask the user a question and to check the answer.
 export const isAnswered = (q, v) => (q.type === 'multiple' ? Array.isArray(v) && v.length > 0 : String(v ?? '').trim() !== '');
 
 export default function QuestionInput({ q, n, value, onChange, result, disabled }) {

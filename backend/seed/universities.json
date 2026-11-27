@@ -138,7 +138,7 @@
         "notes": null
       }
     ],
-    "isSample": true
+    "isSample": false
   },
   {
     "slug": "rwanda-polytechnic",
@@ -214,7 +214,7 @@
         "notes": "Short courses accept many school levels; check the current intake."
       }
     ],
-    "isSample": true
+    "isSample": false
   },
   {
     "slug": "auca",
@@ -261,7 +261,7 @@
       }
     ],
     "about": null,
-    "isSample": true
+    "isSample": false
   },
   {
     "slug": "ines-ruhengeri",
@@ -326,7 +326,7 @@
       }
     ],
     "about": null,
-    "isSample": true
+    "isSample": false
   },
   {
     "slug": "university-of-kigali",
@@ -358,7 +358,7 @@
       }
     ],
     "about": null,
-    "isSample": true
+    "isSample": false
   },
   {
     "slug": "ulk",
@@ -395,7 +395,7 @@
       }
     ],
     "about": null,
-    "isSample": true
+    "isSample": false
   },
   {
     "slug": "kepler",
@@ -417,7 +417,7 @@
         "notes": "Admission by Kepler's own English and reasoning tests and an interview. Grades are not the main criterion."
       }
     ],
-    "isSample": true
+    "isSample": false
   },
   {
     "slug": "alu",
@@ -439,7 +439,7 @@
       }
     ],
     "about": null,
-    "isSample": true
+    "isSample": false
   },
   {
     "slug": "ughe",
@@ -474,6 +474,6 @@
       }
     ],
     "about": null,
-    "isSample": true
+    "isSample": false
   }
 ]

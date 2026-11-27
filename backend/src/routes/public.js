@@ -53,8 +53,8 @@ router.get('/media/:name', async (req, res) => {
 });
 
 router.get('/landing', async (req, res) => {
-  // Cache for 1 hour in production (spec 21.2). No cache in development, so edits show immediately.
-  if (isProd() && cache.data && Date.now() - cache.at < 3600_000) return res.json(cache.data);
+  // Short cache in production so seed/content updates show quickly (hackathon / early launch).
+  if (isProd() && cache.data && Date.now() - cache.at < 60_000) return res.json(cache.data);
 
   const [scholarshipCount, refugeeScholarshipCount, courseCount, lessonCount, studentCount, mentorCount, testimonials, team, partners, faq] =
     await Promise.all([

@@ -97,7 +97,11 @@ async function seedLeadSources() {
 async function seedUniversities() {
   const list = load('universities.json');
   for (const { programmes, ...u } of list) {
-    const row = await prisma.university.upsert({ where: { slug: u.slug }, update: {}, create: u });
+    const row = await prisma.university.upsert({
+      where: { slug: u.slug },
+      update: { isSample: u.isSample === true, isPublished: u.isPublished !== false, name: u.name },
+      create: u,
+    });
     if (!(await prisma.programme.count({ where: { universityId: row.id } }))) {
       await prisma.programme.createMany({ data: programmes.map((p) => ({ ...p, universityId: row.id })) });
     }

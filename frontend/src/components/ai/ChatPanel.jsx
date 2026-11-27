@@ -10,6 +10,7 @@ import { api, errorMessage } from '../../services/api';
 //   • Visitors, mentors and admins: the InuaHub Assistant (/api/assistant/...). The chat is kept only in this browser tab.
 // Both use the InuaHub agent on the server: it looks up real scholarships, deadlines and courses, and is free to use
 // ("AI" mode with a free AI service, or the built-in "basic" mode when no AI key is set).
+// The AI is free to use and is available 24/7.
 
 // Spec 13.3: quick-start buttons on first open (exact labels).
 const STUDENT_STARTS = [

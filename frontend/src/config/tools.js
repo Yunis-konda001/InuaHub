@@ -1,3 +1,4 @@
+// The tools are the different features that are available to the users.
 import { Accessibility, Compass, Gauge, Mail, Sparkles } from 'lucide-react';
 
 // InuaHub's six "next step" tools: used by the home page section and the /tools page.

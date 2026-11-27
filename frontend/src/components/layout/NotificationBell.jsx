@@ -1,0 +1,61 @@
+import { useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { api } from '../../services/api';
+import { timeAgo } from '../../utils/format';
+import RichText from '../../components/ui/RichText';
+
+export default function NotificationBell() {
+  const [open, setOpen] = useState(false);
+  const [data, setData] = useState({ notifications: [], unread: 0 });
+  const ref = useRef(null);
+  const navigate = useNavigate();
+
+  const load = () => api.get('/notifications').then((r) => setData(r.data)).catch(() => {});
+  useEffect(() => {
+    load();
+    const t = setInterval(load, 60000);
+    return () => clearInterval(t);
+  }, []);
+  useEffect(() => {
+    const close = (e) => ref.current && !ref.current.contains(e.target) && setOpen(false);
+    document.addEventListener('mousedown', close);
+    return () => document.removeEventListener('mousedown', close);
+  }, []);
+
+  const openItem = async (n) => {
+    if (!n.isRead) await api.patch(`/notifications/${n.id}/read`).catch(() => {});
+    setOpen(false);
+    load();
+    if (n.link) navigate(n.link);
+  };
+  const markAll = async () => { await api.patch('/notifications/read-all'); load(); };
+
+  return (
+    <div className="relative" ref={ref}>
+      <button onClick={() => setOpen(!open)} className="relative min-w-9 min-h-9 rounded-full hover:bg-brand-soft flex items-center justify-center text-ink-soft hover:text-ink"
+        aria-label={`Notifications${data.unread ? `, ${data.unread} unread` : ''}`} aria-expanded={open}>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.15" aria-hidden><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" /></svg>
+        {data.unread > 0 && <span className="absolute -top-0.5 -right-0.5 min-w-4 h-4 px-1 rounded-full bg-danger text-white text-[10px] font-bold flex items-center justify-center">{data.unread > 9 ? '9+' : data.unread}</span>}
+      </button>
+      {open && (
+        <div className="absolute right-0 mt-2 w-80 max-w-[calc(100vw-2rem)] bg-surface/95 backdrop-blur rounded-2xl shadow-[0_20px_50px_-24px_rgba(15,30,61,0.45)] border border-line z-50">
+          <div className="flex items-center justify-between px-4 py-3 border-b border-line">
+            <span className="font-display text-[13.5px] font-semibold tracking-[-0.01em]">Notifications</span>
+            {data.unread > 0 && <button onClick={markAll} className="text-[12.5px] font-semibold text-brand hover:underline">Mark all as read</button>}
+          </div>
+          <ul className="max-h-96 overflow-y-auto">
+            {data.notifications.length === 0 && <li className="px-4 py-6 text-[13.5px] text-ink-soft text-center">No notifications yet. Complete a lesson to earn your first badge.</li>}
+            {data.notifications.map((n) => (
+              <li key={n.id}>
+                <button onClick={() => openItem(n)} className={`w-full text-left px-4 py-3 border-b border-line last:border-0 hover:bg-paper ${n.isRead ? '' : 'bg-brand-soft/60'}`}>
+                  <RichText html={n.message} className="text-[13.5px] tracking-[-0.01em]" />
+                  <p className="text-[12px] text-ink-soft mt-0.5">{timeAgo(n.createdAt)}</p>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+}

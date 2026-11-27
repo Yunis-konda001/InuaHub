@@ -1,0 +1,217 @@
+[
+  {
+    "slug": "mastercard-foundation-scholars",
+    "name": "Mastercard Foundation Scholars Program",
+    "orgName": "Mastercard Foundation",
+    "hostCountry": "Multiple (Africa and worldwide)",
+    "hostUniversity": null,
+    "region": "Global",
+    "fundingType": "fully_funded",
+    "level": "both",
+    "openToRefugees": true,
+    "refugeesOnly": false,
+    "languageOfStudy": "English",
+    "deadline": null,
+    "deadlineNote": "Each partner university sets its own deadline.",
+    "description": "Full scholarships for academically talented young Africans facing financial hardship, delivered through partner universities in Africa and around the world. Scholars also receive leadership training and career support.",
+    "eligibility": [
+      "Citizen of an African country, including refugees and displaced youth",
+      "Strong academic results",
+      "Demonstrated financial need",
+      "Commitment to giving back to your community"
+    ],
+    "coverage": [
+      "Full tuition",
+      "Accommodation",
+      "Living stipend",
+      "Travel costs",
+      "Books and supplies",
+      "Leadership and career support"
+    ],
+    "applicationSteps": [
+      "Read the eligibility rules on the official website",
+      "Prepare every document on your checklist",
+      "Write your personal statement or motivation letter",
+      "Complete the online application form",
+      "Submit before the deadline and save a screenshot as proof"
+    ],
+    "documentsRequired": [
+      "recommendation_letters",
+      "financial_need",
+      "english_proficiency",
+      "community_service"
+    ],
+    "applyUrl": "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/",
+    "isFeatured": true,
+    "disabilityFriendly": true
+  },
+  {
+    "slug": "unhcr-dafi",
+    "name": "UNHCR DAFI Tertiary Scholarship",
+    "orgName": "UNHCR",
+    "hostCountry": "Your country of asylum",
+    "hostUniversity": null,
+    "region": "Global",
+    "fundingType": "fully_funded",
+    "level": "undergraduate",
+    "openToRefugees": true,
+    "refugeesOnly": true,
+    "languageOfStudy": "English",
+    "deadline": null,
+    "deadlineNote": "Applications are opened by UNHCR country offices; dates vary by country.",
+    "description": "The DAFI programme gives refugees the chance to earn an undergraduate degree in their country of asylum. It is only for refugees.",
+    "eligibility": [
+      "Recognised refugee status in your country of asylum",
+      "Completed secondary school with good results",
+      "Usually under 28 years old (check your country office)",
+      "No other scholarship support"
+    ],
+    "coverage": [
+      "Tuition and fees",
+      "Monthly allowance",
+      "Study materials",
+      "Transport",
+      "Academic and psychosocial support"
+    ],
+    "applicationSteps": [
+      "Read the eligibility rules on the official website",
+      "Prepare every document on your checklist",
+      "Write your personal statement or motivation letter",
+      "Complete the online application form",
+      "Submit before the deadline and save a screenshot as proof"
+    ],
+    "documentsRequired": [
+      "recommendation_letters",
+      "financial_need",
+      "birth_certificate"
+    ],
+    "applyUrl": "https://www.unhcr.org",
+    "isFeatured": true
+  },
+  {
+    "slug": "daad-development",
+    "name": "DAAD Scholarships for Development-Related Postgraduate Courses (EPOS)",
+    "orgName": "DAAD",
+    "hostCountry": "Germany",
+    "hostUniversity": null,
+    "region": "Global",
+    "fundingType": "fully_funded",
+    "level": "postgraduate",
+    "openToRefugees": true,
+    "refugeesOnly": false,
+    "languageOfStudy": "English",
+    "deadline": "2026-10-31",
+    "deadlineNote": "Estimated from past cycles. Always confirm the exact date on the official website.",
+    "description": "Master's and PhD scholarships in Germany for professionals from developing countries, in courses linked to development.",
+    "eligibility": [
+      "Bachelor's degree",
+      "Usually at least two years of work experience",
+      "Degree not older than six years",
+      "Language requirements of the chosen course"
+    ],
+    "coverage": [
+      "Monthly stipend",
+      "Travel allowance",
+      "Health insurance",
+      "Study and research allowance",
+      "German language course"
+    ],
+    "applicationSteps": [
+      "Read the eligibility rules on the official website",
+      "Prepare every document on your checklist",
+      "Write your personal statement or motivation letter",
+      "Complete the online application form",
+      "Submit before the deadline and save a screenshot as proof"
+    ],
+    "documentsRequired": [
+      "english_proficiency",
+      "recommendation_letters",
+      "transcripts",
+      "research_proposal"
+    ],
+    "applyUrl": "https://www.daad.de/en/study-and-research-in-germany/scholarships/",
+    "isFeatured": false
+  },
+  {
+    "slug": "african-union-scholarships",
+    "name": "African Union Scholarships (Mwalimu Nyerere)",
+    "orgName": "African Union",
+    "hostCountry": "Multiple African countries",
+    "hostUniversity": null,
+    "region": "Global",
+    "fundingType": "fully_funded",
+    "level": "both",
+    "openToRefugees": true,
+    "refugeesOnly": false,
+    "languageOfStudy": "English",
+    "deadline": "2027-03-31",
+    "deadlineNote": "Estimated from past cycles. Always confirm the exact date on the official website.",
+    "description": "The African Union's scholarship scheme for young Africans studying at African universities, focused on science, technology and development.",
+    "eligibility": [
+      "Citizen of an AU member state",
+      "Admission to an eligible African university",
+      "Commitment to work in Africa after study"
+    ],
+    "coverage": [
+      "Tuition",
+      "Living allowance",
+      "Research support",
+      "Travel"
+    ],
+    "applicationSteps": [
+      "Read the eligibility rules on the official website",
+      "Prepare every document on your checklist",
+      "Write your personal statement or motivation letter",
+      "Complete the online application form",
+      "Submit before the deadline and save a screenshot as proof"
+    ],
+    "documentsRequired": [
+      "recommendation_letters",
+      "transcripts",
+      "birth_certificate"
+    ],
+    "applyUrl": "https://au.int",
+    "isFeatured": false
+  },
+  {
+    "slug": "aga-khan-isp",
+    "name": "Aga Khan Foundation International Scholarship Programme",
+    "orgName": "Aga Khan Foundation",
+    "hostCountry": "Multiple",
+    "hostUniversity": null,
+    "region": "Global",
+    "fundingType": "partial",
+    "level": "postgraduate",
+    "openToRefugees": true,
+    "refugeesOnly": false,
+    "languageOfStudy": "English",
+    "deadline": "2027-03-31",
+    "deadlineNote": "Estimated from past cycles. Always confirm the exact date on the official website.",
+    "description": "Postgraduate support for outstanding students from selected developing countries with no other way to fund their studies. Awarded as 50% grant and 50% loan.",
+    "eligibility": [
+      "Citizen of an eligible country (includes several East African countries)",
+      "Excellent academic record",
+      "Genuine financial need",
+      "Admission to a reputable university"
+    ],
+    "coverage": [
+      "Tuition",
+      "Living expenses (half grant, half loan)"
+    ],
+    "applicationSteps": [
+      "Read the eligibility rules on the official website",
+      "Prepare every document on your checklist",
+      "Write your personal statement or motivation letter",
+      "Complete the online application form",
+      "Submit before the deadline and save a screenshot as proof"
+    ],
+    "documentsRequired": [
+      "financial_need",
+      "recommendation_letters",
+      "transcripts",
+      "english_proficiency"
+    ],
+    "applyUrl": "https://the.akdn",
+    "isFeatured": false
+  }
+]

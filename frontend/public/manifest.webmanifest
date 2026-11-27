@@ -1,0 +1,22 @@
+{
+  "name": "InuaHub — Rise. Learn. Succeed.",
+  "short_name": "InuaHub",
+  "description": "Free English and computer courses, scholarships and mentors for students in Kakuma Refugee Camp.",
+  "start_url": "/?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FFFFFF",
+  "theme_color": "#1F7A3A",
+  "lang": "en",
+  "categories": ["education"],
+  "icons": [
+    { "src": "/brand/inuahub-mark.png", "sizes": "any", "type": "image/png", "purpose": "any" },
+    { "src": "/brand/inuahub-logo.png", "sizes": "any", "type": "image/png", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "My courses", "url": "/courses" },
+    { "name": "Scholarships", "url": "/opportunities" },
+    { "name": "InuaHub AI", "url": "/ai" }
+  ]
+}

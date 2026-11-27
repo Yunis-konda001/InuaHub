@@ -1,0 +1,858 @@
+// INUKA — database schema (spec section 17)
+// Table and column names are snake_case in PostgreSQL; camelCase in JavaScript.
+
+generator client {
+  provider   = "prisma-client-js"
+  engineType = "client" // Rust-free client: uses the pg driver adapter (see src/lib/prisma.js)
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  student
+  mentor
+  admin
+}
+
+enum RefugeeStatus {
+  yes
+  no
+  prefer_not_to_say
+}
+
+enum CourseCategory {
+  english
+  computer
+}
+
+enum FundingType {
+  fully_funded
+  partial
+  tuition_only
+}
+
+enum StudyLevel {
+  undergraduate
+  postgraduate
+  both
+}
+
+enum ApplicationStatus {
+  not_started
+  in_progress
+  submitted
+  awaiting_response
+  accepted
+  rejected
+}
+
+enum BookingStatus {
+  pending
+  confirmed
+  completed
+  cancelled
+  declined
+}
+
+enum ChatRole {
+  user
+  assistant
+}
+
+enum TokenType {
+  email_verify
+  password_reset
+}
+
+// ---------- Users & auth ----------
+
+model User {
+  id               String         @id @default(uuid())
+  firstName        String         @map("first_name")
+  lastName         String         @map("last_name")
+  email            String         @unique
+  passwordHash     String?        @map("password_hash") // null for Google-only accounts
+  googleId         String?        @unique @map("google_id")
+  role             Role           @default(student)
+  countryOrigin    String?        @map("country_origin")
+  countryResidence String?        @map("country_residence")
+  refugeeStatus    RefugeeStatus? @map("refugee_status")
+  educationLevel   String?        @map("education_level") // S4 | S5 | S6 | Other
+  language         String?
+  age              Int?
+  profilePhotoUrl  String?        @map("profile_photo_url")
+  weeklyGoal       Int            @default(3) @map("weekly_goal")
+  accessibility    Json? // display settings: { textSize, contrast, readableFont, reduceMotion, readAloud }
+  extraTimePercent Int            @default(0) @map("extra_time_percent") // more time on timed quizzes and exams
+  disabilities     Json? // optional and private: ["visual", "hearing", "physical", "learning", "other"]
+  isVerified       Boolean        @default(false) @map("is_verified")
+  termsAcceptedAt  DateTime?      @map("terms_accepted_at") // when the person agreed to the Terms of Use and Privacy Policy
+  termsVersion     String?        @map("terms_version")     // which version they agreed to (see utils/terms.js)
+  isActive         Boolean        @default(true) @map("is_active")
+  createdAt        DateTime       @default(now()) @map("created_at")
+  updatedAt        DateTime       @updatedAt @map("updated_at")
+
+  mentor            Mentor?
+  enrollments       Enrollment[]
+  progress          Progress[]
+  quizAttempts      QuizAttempt[]
+  badges            UserBadge[]
+  certificates      Certificate[]
+  examAttempts      ExamAttempt[]
+  savedScholarships SavedScholarship[]
+  applications      Application[]
+  studentBookings   Booking[]          @relation("StudentBookings")
+  chatsAsStudent    Conversation[]     @relation("ChatStudent")
+  chatsAsMentor     Conversation[]     @relation("ChatMentor")
+  messagesSent      Message[]
+  postLikes         PostLike[]
+  postComments      PostComment[]
+  reviewsGiven      Review[]           @relation("StudentReviews")
+  documents         Document[]
+  notifications     Notification[]
+  chatMessages      ChatMessage[]
+  streakLogs        StreakLog[]
+  refreshTokens     RefreshToken[]
+  authTokens        AuthToken[]
+  s6Result          S6Result?
+  letterRequests    RecommendationRequest[]
+
+  @@map("users")
+}
+
+model RefreshToken {
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
+  tokenHash String   @unique @map("token_hash")
+  expiresAt DateTime @map("expires_at")
+  createdAt DateTime @default(now()) @map("created_at")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("refresh_tokens")
+}
+
+model AuthToken {
+  id        String    @id @default(uuid())
+  userId    String    @map("user_id")
+  type      TokenType
+  tokenHash String    @unique @map("token_hash")
+  expiresAt DateTime  @map("expires_at")
+  usedAt    DateTime? @map("used_at")
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("auth_tokens")
+}
+
+// ---------- Courses & learning ----------
+
+model Course {
+  id           String         @id @default(uuid())
+  slug         String         @unique
+  title        String
+  category     CourseCategory
+  track        String // sub-course letter: A, B, C...
+  level        String
+  description  String
+  thumbnailUrl String?        @map("thumbnail_url")
+  skills       Json           @default("[]") // skill tags for filtering, e.g. ["Writing", "Grammar"]
+  orderIndex   Int            @map("order_index")
+  isPublished  Boolean        @default(true) @map("is_published")
+  createdAt    DateTime       @default(now()) @map("created_at")
+
+  lessons      Lesson[]
+  enrollments  Enrollment[]
+  certificates Certificate[]
+  exam         Exam?
+
+  @@index([category])
+  @@map("courses")
+}
+
+model Lesson {
+  id          String   @id @default(uuid())
+  courseId    String   @map("course_id")
+  title       String
+  summary     String?
+  contentHtml String   @map("content_html")
+  audioUrl    String?  @map("audio_url")
+  transcript  String? // written text of the audio, for deaf and hard-of-hearing students
+  orderIndex  Int      @map("order_index")
+  isPublished Boolean  @default(true) @map("is_published")
+  estimatedMinutes Int? @map("estimated_minutes") // shown to students ("About 10 minutes")
+  passMark    Int?     @map("pass_mark") // quiz pass mark for this lesson (default 60%)
+  aiActivity  Json?    @map("ai_activity") // INUKA AI activity: { type: writing|voice, kind, task, minWords, maxWords }
+  resources   Json     @default("[]") // downloadable files: [{ name, url }]
+  course      Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  quizzes  Quiz[]
+  progress Progress[]
+
+  @@unique([courseId, orderIndex])
+  @@map("lessons")
+}
+
+model Quiz {
+  id             String        @id @default(uuid())
+  lessonId       String        @map("lesson_id")
+  type           String        @default("single") // single | multiple | true_false | short
+  question       String
+  options        Json // string[] (empty for "short")
+  correctAnswer  String        @map("correct_answer") // first correct answer (kept for older code)
+  correctAnswers Json          @default("[]") @map("correct_answers") // all correct answers / accepted short answers
+  imageUrl       String?       @map("image_url")
+  explanation    String?
+  orderIndex    Int           @default(0) @map("order_index")
+  lesson        Lesson        @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  attempts      QuizAttempt[]
+
+  @@map("quizzes")
+}
+
+model QuizAttempt {
+  id             String   @id @default(uuid())
+  userId         String   @map("user_id")
+  quizId         String   @map("quiz_id")
+  selectedAnswer String   @map("selected_answer")
+  isCorrect      Boolean  @map("is_correct")
+  score          Int // lesson-level % score for the attempt this answer belonged to
+  attemptedAt    DateTime @default(now()) @map("attempted_at")
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  quiz           Quiz     @relation(fields: [quizId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("quiz_attempts")
+}
+
+model Enrollment {
+  id                   String    @id @default(uuid())
+  userId               String    @map("user_id")
+  courseId             String    @map("course_id")
+  enrolledAt           DateTime  @default(now()) @map("enrolled_at")
+  lastActiveAt         DateTime  @default(now()) @map("last_active_at")
+  completedAt          DateTime? @map("completed_at")
+  completionPercentage Int       @default(0) @map("completion_percentage")
+  user                 User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course               Course    @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, courseId])
+  @@map("enrollments")
+}
+
+model Progress {
+  id               String    @id @default(uuid())
+  userId           String    @map("user_id")
+  lessonId         String    @map("lesson_id")
+  isCompleted      Boolean   @default(false) @map("is_completed")
+  bestScore        Int?      @map("best_score")
+  completedAt      DateTime? @map("completed_at")
+  timeSpentSeconds Int       @default(0) @map("time_spent_seconds")
+  user             User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson           Lesson    @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, lessonId])
+  @@map("progress")
+}
+
+model Badge {
+  id           String      @id @default(uuid())
+  key          String      @unique
+  name         String
+  icon         String
+  description  String
+  triggerEvent String      @map("trigger_event")
+  iconUrl      String?     @map("icon_url")
+  users        UserBadge[]
+
+  @@map("badges")
+}
+
+model UserBadge {
+  id       String   @id @default(uuid())
+  userId   String   @map("user_id")
+  badgeId  String   @map("badge_id")
+  earnedAt DateTime @default(now()) @map("earned_at")
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  badge    Badge    @relation(fields: [badgeId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, badgeId])
+  @@map("user_badges")
+}
+
+model Certificate {
+  id       String   @id @default(uuid())
+  userId   String   @map("user_id")
+  courseId String   @map("course_id")
+  issuedAt DateTime @default(now()) @map("issued_at")
+  pdfUrl   String?  @map("pdf_url")
+  code     String   @unique // short public code for the QR "verify" page
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course   Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, courseId])
+  @@map("certificates")
+}
+
+model StreakLog {
+  id               String   @id @default(uuid())
+  userId           String   @map("user_id")
+  date             DateTime @db.Date
+  lessonsCompleted Int      @default(0) @map("lessons_completed")
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, date])
+  @@map("streak_logs")
+}
+
+// ---------- Scholarships & applications ----------
+
+model Scholarship {
+  id                String      @id @default(uuid())
+  slug              String      @unique
+  name              String
+  orgName           String      @map("org_name")
+  description       String
+  hostCountry       String      @map("host_country")
+  hostUniversity    String?     @map("host_university")
+  region            String // East/West/Southern/North Africa | Europe | Asia | Australia | US | Global
+  fundingType       FundingType @map("funding_type")
+  level             StudyLevel
+  openToRefugees    Boolean     @default(false) @map("open_to_refugees")
+  refugeesOnly      Boolean     @default(false) @map("refugees_only")
+  languageOfStudy   String      @default("English") @map("language_of_study")
+  deadline          DateTime?
+  deadlineNote      String?     @map("deadline_note")
+  eligibility       Json // string[]
+  coverage          Json // string[]
+  applicationSteps  Json        @map("application_steps") // string[]
+  requirements      Json? // extra structured requirements
+  documentsRequired Json        @map("documents_required") // conditional doc keys
+  applyUrl          String?     @map("apply_url") // optional: some programmes have no fixed public apply link
+  logoUrl           String?     @map("logo_url")
+  imageUrl          String?     @map("image_url") // photo on the scholarship card (optional; a matching photo is used if empty)
+  isFeatured        Boolean     @default(false) @map("is_featured")
+  minPoints         Int?        @map("min_points") // optional KCSE/cluster points threshold (null = none listed)
+  minGrade          String?     @map("min_grade") // optional minimum mean grade, e.g. C+ (null = none listed)
+  disabilityFriendly Boolean    @default(false) @map("disability_friendly") // prioritises or supports students with disabilities
+  isActive          Boolean     @default(true) @map("is_active")
+  createdAt         DateTime    @default(now()) @map("created_at")
+
+  saves        SavedScholarship[]
+  applications Application[]
+
+  @@index([deadline])
+  @@map("scholarships")
+}
+
+model SavedScholarship {
+  id            String      @id @default(uuid())
+  userId        String      @map("user_id")
+  scholarshipId String      @map("scholarship_id")
+  savedAt       DateTime    @default(now()) @map("saved_at")
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  scholarship   Scholarship @relation(fields: [scholarshipId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, scholarshipId])
+  @@map("saved_scholarships")
+}
+
+model Application {
+  id            String            @id @default(uuid())
+  userId        String            @map("user_id")
+  scholarshipId String            @map("scholarship_id")
+  dateApplied   DateTime          @default(now()) @map("date_applied")
+  status        ApplicationStatus @default(in_progress)
+  notes         String?
+  updatedAt     DateTime          @updatedAt @map("updated_at")
+  user          User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  scholarship   Scholarship       @relation(fields: [scholarshipId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, scholarshipId])
+  @@map("applications")
+}
+
+// ---------- Mentorship ----------
+
+model Mentor {
+  id            String       @id @default(uuid())
+  userId        String       @unique @map("user_id")
+  title         String
+  org           String?
+  bio           String
+  expertise     Json // string[] — help topics (essays, interviews, documents…)
+  pathways      Json         @default("[]") // string[] — scholarships they can guide on (WUSC, DAFI…)
+  languages     Json // string[]
+  linkedinUrl   String?      @map("linkedin_url")
+  isApproved    Boolean      @default(false) @map("is_approved")
+  rejectionNote String?      @map("rejection_note")
+  ratingAvg     Float        @default(0) @map("rating_avg")
+  sessionsCount Int          @default(0) @map("sessions_count")
+  user          User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  slots         MentorSlot[]
+  bookings      Booking[]
+  notes         SessionNote[]
+  reviews       Review[]
+
+  @@map("mentors")
+}
+
+// Weekly recurring availability, e.g. Tuesday 14:00–15:00 (UTC)
+model MentorSlot {
+  id        String @id @default(uuid())
+  mentorId  String @map("mentor_id")
+  dayOfWeek Int    @map("day_of_week") // 0 = Sunday
+  startTime String @map("start_time") // "14:00"
+  endTime   String @map("end_time")
+  mentor    Mentor @relation(fields: [mentorId], references: [id], onDelete: Cascade)
+
+  @@map("mentor_slots")
+}
+
+model Booking {
+  id          String        @id @default(uuid())
+  studentId   String        @map("student_id")
+  mentorId    String        @map("mentor_id")
+  topic       String
+  message     String?
+  scheduledAt DateTime      @map("scheduled_at")
+  status      BookingStatus @default(pending)
+  videoLink   String?       @map("video_link")
+  sessionType String        @default("video") @map("session_type") // video | voice | message
+  cancelReason     String?   @map("cancel_reason")
+  cancelledBy      String?   @map("cancelled_by") // student | mentor
+  rescheduleReason String?   @map("reschedule_reason")
+  rescheduleCount  Int       @default(0) @map("reschedule_count")
+  previousTime     DateTime? @map("previous_time") // the time before the last reschedule
+  createdAt   DateTime      @default(now()) @map("created_at")
+  student     User          @relation("StudentBookings", fields: [studentId], references: [id], onDelete: Cascade)
+  mentor      Mentor        @relation(fields: [mentorId], references: [id], onDelete: Cascade)
+  notes       SessionNote[]
+  review      Review?
+
+  @@index([scheduledAt])
+  @@map("bookings")
+}
+
+model SessionNote {
+  id        String   @id @default(uuid())
+  bookingId String   @map("booking_id")
+  mentorId  String   @map("mentor_id")
+  notes     String
+  createdAt DateTime @default(now()) @map("created_at")
+  booking   Booking  @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  mentor    Mentor   @relation(fields: [mentorId], references: [id], onDelete: Cascade)
+
+  @@map("session_notes")
+}
+
+model Review {
+  id        String   @id @default(uuid())
+  bookingId String   @unique @map("booking_id")
+  studentId String   @map("student_id")
+  mentorId  String   @map("mentor_id")
+  rating    Int
+  comment   String?
+  createdAt DateTime @default(now()) @map("created_at")
+  booking   Booking  @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  student   User     @relation("StudentReviews", fields: [studentId], references: [id], onDelete: Cascade)
+  mentor    Mentor   @relation(fields: [mentorId], references: [id], onDelete: Cascade)
+
+  @@map("reviews")
+}
+
+// ---------- Documents, notifications, AI ----------
+
+model Document {
+  id         String   @id @default(uuid())
+  userId     String   @map("user_id")
+  docType    String   @map("doc_type") // key from DOCUMENT_TYPES
+  fileName   String   @map("file_name")
+  fileUrl    String   @map("file_url") // storage key (local path or S3 key)
+  mimeType   String   @map("mime_type")
+  fileSize   Int      @map("file_size")
+  uploadedAt DateTime @default(now()) @map("uploaded_at")
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("documents")
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
+  type      String
+  message   String
+  link      String?
+  isRead    Boolean  @default(false) @map("is_read")
+  createdAt DateTime @default(now()) @map("created_at")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, isRead])
+  @@map("notifications")
+}
+
+model ChatMessage {
+  id             String   @id @default(uuid())
+  userId         String   @map("user_id")
+  conversationId String   @map("conversation_id")
+  role           ChatRole
+  content        String
+  createdAt      DateTime @default(now()) @map("created_at")
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, conversationId])
+  @@map("chat_messages")
+}
+
+// ---------- Home page content (editable without code changes) ----------
+// isSample = placeholder content. Sample rows are shown in development (with a "Sample" badge)
+// and hidden automatically when NODE_ENV=production, so nothing invented ever goes live.
+
+model Testimonial {
+  id         String   @id @default(uuid())
+  name       String
+  country    String
+  role       String? // e.g. "Mastercard Foundation Scholar, 2027"
+  quote      String
+  photoUrl   String?  @map("photo_url")
+  orderIndex Int      @default(0) @map("order_index")
+  isSample   Boolean  @default(false) @map("is_sample")
+  isPublished Boolean  @default(true) @map("is_published")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  @@map("testimonials")
+}
+
+model Post {
+  id          String   @id @default(uuid())
+  slug        String   @unique
+  title       String
+  category    String // news | guide | story
+  excerpt     String
+  contentHtml String   @map("content_html")
+  coverEmoji  String?  @map("cover_emoji")
+  coverUrl    String?  @map("cover_url") // the article picture (uploaded in Admin → Website content)
+  likes       PostLike[]
+  comments    PostComment[]
+  authorName  String   @default("INUKA Team") @map("author_name")
+  readMinutes Int      @default(3) @map("read_minutes")
+  publishedAt DateTime @default(now()) @map("published_at")
+  isSample    Boolean  @default(false) @map("is_sample")
+  isPublished Boolean  @default(true) @map("is_published")
+
+  @@index([publishedAt])
+  @@map("posts")
+}
+
+model Tip {
+  id         String  @id @default(uuid())
+  icon       String
+  title      String
+  body       String
+  orderIndex Int     @default(0) @map("order_index")
+  isPublished Boolean  @default(true) @map("is_published")
+
+  @@map("tips")
+}
+
+model TeamMember {
+  id          String  @id @default(uuid())
+  name        String
+  role        String
+  bio         String?
+  photoUrl    String? @map("photo_url")
+  linkedinUrl String? @map("linkedin_url")
+  facebookUrl String? @map("facebook_url")
+  xUrl        String? @map("x_url")
+  instagramUrl String? @map("instagram_url")
+  orderIndex  Int     @default(0) @map("order_index")
+  isSample    Boolean @default(false) @map("is_sample")
+  isPublished Boolean  @default(true) @map("is_published")
+
+  @@map("team_members")
+}
+
+model Partner {
+  id          String  @id @default(uuid())
+  name        String
+  kind        String // partner | sponsor
+  description String?
+  websiteUrl  String? @map("website_url")
+  logoUrl     String? @map("logo_url")
+  orderIndex  Int     @default(0) @map("order_index")
+  isSample    Boolean @default(false) @map("is_sample")
+  isPublished Boolean  @default(true) @map("is_published")
+
+  @@map("partners")
+}
+
+model FaqItem {
+  id         String  @id @default(uuid())
+  question   String
+  answer     String
+  orderIndex Int     @default(0) @map("order_index")
+  isPublished Boolean  @default(true) @map("is_published")
+
+  @@map("faq_items")
+}
+
+model Subscriber {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  source    String   @default("home")
+  token     String   @unique @default(uuid()) // for the "unsubscribe" link in alert emails
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("subscribers")
+}
+
+// Messages sent with the "Submit your query" form on the home page.
+model ContactMessage {
+  id        String   @id @default(uuid())
+  name      String
+  email     String
+  message   String
+  isRead    Boolean  @default(false) @map("is_read")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([createdAt])
+  @@map("contact_messages")
+}
+
+// Reminder and alert emails already sent (so nobody gets the same one twice).
+// key examples: "deadline:7:<userId>:<scholarshipId>", "session:24h:<bookingId>:student", "alert:scholarship:<id>"
+model SentReminder {
+  key    String   @id
+  sentAt DateTime @default(now()) @map("sent_at")
+
+  @@map("sent_reminders")
+}
+
+// ---------- Final course exam ----------
+model Exam {
+  id                     String         @id @default(uuid())
+  courseId               String         @unique @map("course_id")
+  title                  String         @default("Final exam")
+  instructions           String?
+  passMark               Int            @default(70) @map("pass_mark") // %
+  timeLimitMinutes       Int            @default(30) @map("time_limit_minutes") // 0 = no limit
+  questionCount          Int            @default(0) @map("question_count") // 0 = all questions, else a random set
+  shuffle                Boolean        @default(true) // shuffle questions and answers
+  maxAttempts            Int            @default(3) @map("max_attempts") // 0 = unlimited
+  retryAfterHours        Int            @default(24) @map("retry_after_hours") // wait after a failed attempt
+  showAnswers            Boolean        @default(true) @map("show_answers") // show correct answers after submitting
+  requiredForCertificate Boolean        @default(true) @map("required_for_certificate")
+  isPublished            Boolean        @default(false) @map("is_published")
+  createdAt              DateTime       @default(now()) @map("created_at")
+  course                 Course         @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  questions              ExamQuestion[]
+  attempts               ExamAttempt[]
+
+  @@map("exams")
+}
+
+model ExamQuestion {
+  id             String  @id @default(uuid())
+  examId         String  @map("exam_id")
+  type           String  @default("single") // single | multiple | true_false | short
+  question       String
+  options        Json    @default("[]")
+  correctAnswers Json    @default("[]") @map("correct_answers")
+  imageUrl       String? @map("image_url")
+  explanation    String?
+  points         Int     @default(1)
+  orderIndex     Int     @default(0) @map("order_index")
+  exam           Exam    @relation(fields: [examId], references: [id], onDelete: Cascade)
+
+  @@index([examId])
+  @@map("exam_questions")
+}
+
+model ExamAttempt {
+  id          String    @id @default(uuid())
+  userId      String    @map("user_id")
+  examId      String    @map("exam_id")
+  questions   Json // [{ id, options (shuffled) }] — the set this student got
+  answers     Json      @default("{}") // { questionId: answer }
+  score       Int? // % (null while in progress)
+  passed      Boolean?
+  startedAt   DateTime  @default(now()) @map("started_at")
+  expiresAt   DateTime? @map("expires_at")
+  submittedAt DateTime? @map("submitted_at")
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  exam        Exam      @relation(fields: [examId], references: [id], onDelete: Cascade)
+
+  @@index([userId, examId])
+  @@map("exam_attempts")
+}
+
+// Messages between a student and a mentor (one conversation per pair). Allowed once the student has booked the mentor.
+model Conversation {
+  id               String    @id @default(uuid())
+  studentId        String    @map("student_id")
+  mentorUserId     String    @map("mentor_user_id")
+  lastMessageAt    DateTime  @default(now()) @map("last_message_at")
+  studentReadAt    DateTime? @map("student_read_at")
+  mentorReadAt     DateTime? @map("mentor_read_at")
+  studentClearedAt DateTime? @map("student_cleared_at") // "Clear chat" hides older messages for that person only
+  mentorClearedAt  DateTime? @map("mentor_cleared_at")
+  createdAt        DateTime  @default(now()) @map("created_at")
+  student          User      @relation("ChatStudent", fields: [studentId], references: [id], onDelete: Cascade)
+  mentorUser       User      @relation("ChatMentor", fields: [mentorUserId], references: [id], onDelete: Cascade)
+  messages         Message[]
+
+  @@unique([studentId, mentorUserId])
+  @@map("conversations")
+}
+
+model Message {
+  id             String       @id @default(uuid())
+  conversationId String       @map("conversation_id")
+  senderId       String?      @map("sender_id") // null = INUKA (session booked, confirmed, moved…)
+  kind           String       @default("text") // text | system
+  text           String       @default("")
+  fileKey        String?      @map("file_key")
+  fileName       String?      @map("file_name")
+  fileType       String?      @map("file_type")
+  fileSize       Int?         @map("file_size")
+  createdAt      DateTime     @default(now()) @map("created_at")
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  sender         User?        @relation(fields: [senderId], references: [id], onDelete: SetNull)
+
+  @@index([conversationId, createdAt])
+  @@map("messages")
+}
+
+// Likes and comments on News & guides articles (signed-in people).
+model PostLike {
+  postId    String   @map("post_id")
+  userId    String   @map("user_id")
+  createdAt DateTime @default(now()) @map("created_at")
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([postId, userId])
+  @@map("post_likes")
+}
+
+model PostComment {
+  id        String   @id @default(uuid())
+  postId    String   @map("post_id")
+  userId    String   @map("user_id")
+  text      String
+  createdAt DateTime @default(now()) @map("created_at")
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([postId, createdAt])
+  @@map("post_comments")
+}
+
+// Universities, Rwanda Polytechnic / TVET colleges and their programmes, with entry requirements (entered by INUKA's team).
+model University {
+  id            String      @id @default(uuid())
+  slug          String      @unique
+  name          String
+  shortName     String?     @map("short_name")
+  kind          String // public | private | tvet
+  city          String?
+  website       String?
+  about         String?
+  accessibility Json? // { supportOffice, accessibleCampus, assistiveTech, notes }
+  isSample      Boolean     @default(false) @map("is_sample")
+  isPublished   Boolean     @default(true) @map("is_published")
+  verifiedAt    DateTime?   @map("verified_at") // when the team last checked the requirements on the official site
+  createdAt     DateTime    @default(now()) @map("created_at")
+  programmes    Programme[]
+
+  @@map("universities")
+}
+
+model Programme {
+  id            String     @id @default(uuid())
+  universityId  String     @map("university_id")
+  name          String
+  field         String // e.g. Engineering, Health, Business, Education, ICT, Agriculture, Arts
+  award         String // bachelor | diploma | certificate
+  durationYears Float?     @map("duration_years")
+  combinations  Json       @default("[]") // accepted S6 combinations, e.g. ["MPC","MPG"]; [] = any
+  required      Json       @default("[]") // [{ subject, minGrade }]
+  minPoints     Int?       @map("min_points")
+  notes         String?
+  applyUrl      String?    @map("apply_url")
+  isPublished   Boolean    @default(true) @map("is_published")
+  university    University @relation(fields: [universityId], references: [id], onDelete: Cascade)
+
+  @@index([universityId])
+  @@map("programmes")
+}
+
+// A student's S6 results (typed by the student, private).
+model S6Result {
+  userId      String   @id @map("user_id")
+  system      String   @default("rwanda") // rwanda | other
+  combination String?
+  subjects    Json // [{ subject, grade, percent? }]
+  examYear    Int?     @map("exam_year")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("s6_results")
+}
+
+// A recommendation letter asked from a teacher, who uploads it from an emailed link (no account needed).
+model RecommendationRequest {
+  id           String    @id @default(uuid())
+  studentId    String    @map("student_id")
+  teacherName  String    @map("teacher_name")
+  teacherEmail String    @map("teacher_email")
+  relationship String // e.g. "My Maths teacher at GS Kigali"
+  purpose      String // what it is for (scholarship name or "university applications")
+  message      String?
+  dueDate      DateTime? @map("due_date")
+  tokenHash    String    @unique @map("token_hash")
+  status       String    @default("requested") // requested | received | declined | cancelled
+  declineNote  String?   @map("decline_note")
+  documentId   String?   @map("document_id") // the letter, saved in the student's document vault
+  remindedAt   DateTime? @map("reminded_at")
+  receivedAt   DateTime? @map("received_at")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  student      User      @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@index([studentId])
+  @@map("recommendation_requests")
+}
+
+// ---------- Scholarship finder: news feeds the team follows, and what they found (reviewed by an admin) ----------
+model LeadSource {
+  id            String    @id @default(uuid())
+  name          String
+  url           String    @unique // an RSS or Atom feed
+  isActive      Boolean   @default(true) @map("is_active")
+  lastCheckedAt DateTime? @map("last_checked_at")
+  lastError     String?   @map("last_error")
+  lastFound     Int       @default(0) @map("last_found")
+  createdAt     DateTime  @default(now()) @map("created_at")
+
+  leads ScholarshipLead[]
+
+  @@map("lead_sources")
+}
+
+model ScholarshipLead {
+  id            String      @id @default(uuid())
+  sourceId      String?     @map("source_id")
+  title         String
+  url           String      @unique
+  summary       String?
+  publishedAt   DateTime?   @map("published_at")
+  status        String      @default("new") // new | imported | dismissed
+  scholarshipId String?     @map("scholarship_id") // the INUKA listing made from it
+  createdAt     DateTime    @default(now()) @map("created_at")
+  source        LeadSource? @relation(fields: [sourceId], references: [id], onDelete: SetNull)
+
+  @@index([status, createdAt])
+  @@map("scholarship_leads")
+}

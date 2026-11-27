@@ -1,0 +1,120 @@
+[
+  {
+    "slug": "english-reading",
+    "category": "english",
+    "track": "A",
+    "level": "Beginner",
+    "title": "Reading & Comprehension",
+    "description": "Learn English sounds and common words, then read sentences, paragraphs, instructions and scholarship pages with confidence.",
+    "lessons": [
+      {
+        "title": "The Alphabet and Phonics",
+        "summary": "Sounds of English letters and common combinations",
+        "content": "<p>English has <strong>26 letters</strong>. But it has more than 40 sounds. This is why English spelling can feel hard. Do not worry. We will learn step by step.</p><h3>Vowels</h3><p>Five letters are vowels: <strong>a, e, i, o, u</strong>. Every English word has at least one vowel sound.</p><ul><li><strong>a</strong> as in <em>bag</em></li><li><strong>e</strong> as in <em>bed</em></li><li><strong>i</strong> as in <em>sit</em></li><li><strong>o</strong> as in <em>hot</em></li><li><strong>u</strong> as in <em>cup</em></li></ul><h3>Letter pairs</h3><p>Some letters make one new sound when they are together:</p><ul><li><strong>sh</strong> as in <em>shop</em></li><li><strong>ch</strong> as in <em>chair</em></li><li><strong>th</strong> as in <em>think</em> and <em>this</em></li><li><strong>ph</strong> sounds like <strong>f</strong>, as in <em>phone</em></li></ul><p><strong>Tip:</strong> Kinyarwanda and Swahili are read the way they are written. English is not always like that. Listen to words, then say them out loud.</p>",
+        "quiz": [
+          {
+            "question": "How many letters are in the English alphabet?",
+            "options": [
+              "24",
+              "26",
+              "40",
+              "52"
+            ],
+            "answer": "26",
+            "explanation": "English has 26 letters, but more than 40 sounds."
+          },
+          {
+            "question": "Which of these is a vowel?",
+            "options": [
+              "b",
+              "t",
+              "o",
+              "s"
+            ],
+            "answer": "o",
+            "explanation": "The vowels are a, e, i, o and u."
+          },
+          {
+            "question": "In the word 'phone', the letters 'ph' sound like…",
+            "options": [
+              "p",
+              "h",
+              "f",
+              "v"
+            ],
+            "answer": "f",
+            "explanation": "'ph' makes an 'f' sound, as in phone and photo."
+          }
+        ]
+      },
+      {
+        "title": "Basic Vocabulary",
+        "summary": "The most common English words, with audio",
+        "content": "<p>About <strong>100 words</strong> make up half of everything people write in English. If you know them well, reading becomes much easier.</p><h3>Words you will see everywhere</h3><p><em>the, a, an, and, is, are, was, to, of, in, for, on, with, you, I, we, they, have, do, can, will</em></p><h3>Words for applications</h3><ul><li><strong>apply</strong> — to ask formally for something, like a place at a university</li><li><strong>deadline</strong> — the last day you can do something</li><li><strong>eligible</strong> — allowed to apply because you meet the rules</li><li><strong>requirement</strong> — something you must have or do</li><li><strong>submit</strong> — to send your finished work or form</li></ul><p><strong>Practice:</strong> Write each word in a notebook. Write one sentence with it. For example: <em>The deadline is 30 March.</em></p>",
+        "quiz": [
+          {
+            "question": "What does 'deadline' mean?",
+            "options": [
+              "The first day to apply",
+              "The last day you can do something",
+              "A type of scholarship",
+              "A school report"
+            ],
+            "answer": "The last day you can do something",
+            "explanation": "A deadline is the final day. After it, you cannot apply."
+          },
+          {
+            "question": "If you are 'eligible', you…",
+            "options": [
+              "meet the rules to apply",
+              "have already won",
+              "must pay money",
+              "cannot apply"
+            ],
+            "answer": "meet the rules to apply",
+            "explanation": "Eligible means you are allowed to apply because you meet the rules."
+          },
+          {
+            "question": "Choose the correct sentence.",
+            "options": [
+              "I submit my form yesterday.",
+              "I submitted my form yesterday.",
+              "I submitting my form yesterday.",
+              "I submits my form yesterday."
+            ],
+            "answer": "I submitted my form yesterday.",
+            "explanation": "'Yesterday' is in the past, so we use the past tense: submitted."
+          }
+        ]
+      },
+      {
+        "title": "Reading Short Sentences",
+        "summary": "Simple subject-verb-object structure"
+      },
+      {
+        "title": "Reading Short Paragraphs",
+        "summary": "Topic sentence and supporting details"
+      },
+      {
+        "title": "Understanding Instructions",
+        "summary": "Reading how-to and application texts"
+      },
+      {
+        "title": "Reading Academic Texts",
+        "summary": "University website content and scholarship pages"
+      },
+      {
+        "title": "Comprehension Strategies",
+        "summary": "Identifying main idea, inference, context clues"
+      },
+      {
+        "title": "Practice Passage + Final Quiz",
+        "summary": "Put all your reading skills together"
+      }
+    ],
+    "skills": [
+      "Reading",
+      "Grammar & vocabulary"
+    ]
+  }
+]

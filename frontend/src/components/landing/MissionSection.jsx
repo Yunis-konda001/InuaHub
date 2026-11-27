@@ -41,11 +41,7 @@ export default function MissionSection() {
             only a phone and slow internet.
           </p>
           <p className="mt-4 text-ink-soft">
-            InuaHub is built for that reality: free English and computer courses that work on a phone, tools that turn KCSE
-            results into clear next steps, a private document vault (including your UNHCR card), refugee-friendly
-            scholarships, scam checks — and mentor-centred support. WUSC, DAFI, Elimu and other scholarship alumni list
-            what they can help with; students find the right person and message them. Accessibility is built in, so every
-            student — including those with a disability — can learn and apply on equal terms.
+          InuaHub is built for that reality. You get mentors who have already won scholarships and can guide you through the same process, a private document vault that keeps everything in one place, scholarship matching based on your KCSE scores, an AI helper available any time you need it, refugee-friendly video tutorials that walk through the full application process for every listed scholarship, fellowships and summits if that path fits you, and recommendation letters made simpler than ever.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <Button to="/register" className="min-h-12 px-6">Start learning for free</Button>

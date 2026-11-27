@@ -1,4 +1,5 @@
-﻿import { useEffect, useRef, useState } from 'react';
+﻿// Accessibility settings: text size, high contrast, easy-to-read font, underline links, stop animations, read aloud.
+import { useEffect, useRef, useState } from 'react';
 import { Accessibility, Check, Contrast, Link2, Pause, Type, Volume2, ALargeSmall } from 'lucide-react';
 import { Alert, Modal } from '../ui';
 import { useAuth } from '../../context/AuthContext';

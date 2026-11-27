@@ -2,6 +2,7 @@ import { HeartHandshake, LogIn, UserPlus } from 'lucide-react';
 
 // The icon at the top of the blue panel on the sign-in / register pages.
 // Just the icon in white on the navy panel: no circles, badges or dots.
+// The icon is the same for all auth pages.
 const ART = {
   login: { Icon: LogIn, label: 'Sign in' },
   register: { Icon: UserPlus, label: 'Create an account' },

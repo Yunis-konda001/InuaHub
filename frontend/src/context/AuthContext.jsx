@@ -1,3 +1,4 @@
+// The AuthContext is used to manage the authentication state of the user.
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { applyA11y } from '../utils/a11y';
 import { api, refreshSession, setAccessToken, setSignedOutHandler } from '../services/api';

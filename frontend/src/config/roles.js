@@ -1,3 +1,4 @@
+// The roles are the different types of users that can access the platform.
 import {
   BookOpen, Building2, CalendarDays, Compass, ChartLine, Globe, GraduationCap, HeartHandshake, LayoutDashboard, Megaphone, MessagesSquare, Newspaper, Sparkles, UserRound, UsersRound,
 } from 'lucide-react';

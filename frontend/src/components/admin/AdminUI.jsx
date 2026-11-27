@@ -1,3 +1,4 @@
+// Small building blocks shared by the admin pages.
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ChevronLeft, ChevronRight, Search } from 'lucide-react';
 

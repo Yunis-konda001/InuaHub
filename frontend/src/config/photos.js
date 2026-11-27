@@ -2,7 +2,7 @@
 //  Photos used on the home page and related sections.
 //  Files live in frontend/public/photos/ (and team/, testimonials/).
 // ─────────────────────────────────────────────────────────────
-
+// The photos are used on the home page and related sections.
 const local = (path, alt, focus) => ({
   src: path,
   alt,

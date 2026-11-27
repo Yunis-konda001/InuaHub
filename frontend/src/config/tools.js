@@ -1,4 +1,4 @@
-import { Accessibility, Compass, Gauge, Mail, ShieldCheck, Sparkles } from 'lucide-react';
+import { Accessibility, Compass, Gauge, Mail, Sparkles } from 'lucide-react';
 
 // InuaHub's six "next step" tools: used by the home page section and the /tools page.
 // `access`: 'open' = anyone, no account; 'account' = free InuaHub account needed.
@@ -42,18 +42,6 @@ export const TOOLS = [
     cta: { label: 'Open accessibility settings', action: 'a11y' },
   },
   {
-    id: 'scam-check',
-    icon: ShieldCheck,
-    title: 'Scholarship scam checker',
-    short: 'Paste a message or link you received and see if it looks like a scam.',
-    access: 'open',
-    time: '30 seconds',
-    who: 'Anyone who received a message about a “scholarship”, an agent or a fee.',
-    what: 'Fake scholarships ask young people to pay “processing fees”, send passwords or act within hours. Paste the message and InuaHub gives a red, yellow or green result with the reasons, compares links with the official websites of scholarships we know, and tells you what to do. Nothing you paste is stored.',
-    steps: ['Copy the message, email or link', 'Paste it and press Check', 'Read the reasons and the advice'],
-    cta: { label: 'Check a message', to: '/scam-check' },
-  },
-  {
     id: 'fellowships',
     icon: Sparkles,
     title: 'Fellowships & summits',
@@ -80,10 +68,9 @@ export const TOOLS = [
 ];
 
 export const TOOL_FAQ = [
-  ['Are these tools free?', 'Yes. Every tool is free. The scam checker, “See your options”, the university directory and accessibility settings work without an account. The readiness score and recommendation letters need a free InuaHub account.'],
+  ['Are these tools free?', 'Yes. Every tool is free. “See your options”, the university directory and accessibility settings work without an account. The readiness score and recommendation letters need a free InuaHub account.'],
   ['Does InuaHub connect to KNEC or the universities?', 'No. You type your own results, and the InuaHub team enters entry requirements from each institution’s official page. Requirements change every year, so always confirm on the official website before you apply.'],
   ['My results are from South Sudan, Somalia, DR Congo or another country. Can I use it?', 'Yes. Choose “Another school system” and type your percentages or grades. InuaHub estimates where you stand; the university makes the official conversion.'],
   ['Is my disability information shared?', 'No. It is optional, private, only used to show supportive scholarships and universities first, and you can delete it at any time. Mentors and other students never see it.'],
-  ['Can the scam checker be wrong?', 'It can miss things, so it always explains its reasons. A real scholarship never asks you to pay to be selected. When in doubt, ask a mentor or apply only on the official website.'],
   ['My teacher has no InuaHub account. Can they still send a letter?', 'Yes. The email link works without an account for 60 days. If the email does not arrive, ask your teacher to check the spam folder, or send a reminder after 3 days.'],
 ];

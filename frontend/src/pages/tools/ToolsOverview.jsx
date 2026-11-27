@@ -7,7 +7,7 @@ import { AccessTag } from '../../components/landing/ToolsSection';
 import { useAuth } from '../../context/AuthContext';
 import { TOOLS, TOOL_FAQ } from '../../config/tools';
 
-// /tools — what each of InuaHub's six tools does, who it is for and how to use it.
+// /tools — what each of InuaHub's free tools does, who it is for and how to use it.
 function ToolCta({ tool, signedInStudent }) {
   const { cta } = tool;
   if (cta.action === 'a11y') {

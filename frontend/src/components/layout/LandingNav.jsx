@@ -221,9 +221,9 @@ export default function LandingNav({ solid = false, topBar = false }) {
       scrolled ? 'bg-surface/95 backdrop-blur shadow-[0_2px_16px_rgba(26,26,46,0.08)] border-line' : 'bg-transparent border-transparent'} ${
       topBar && scrolledPast ? 'md:-translate-y-10' : ''}`}>
       {topBar && <TopBar user={user} account={account} />}
-      <div className={`max-w-[1200px] mx-auto flex items-center justify-between gap-4 px-5 transition-[height] duration-300 ${scrolled ? 'h-16' : 'h-20'}`}>
+      <div className={`max-w-[1200px] mx-auto flex items-center justify-between gap-4 px-5 transition-[height] duration-300 ${scrolled ? 'h-[4.5rem]' : 'h-24'}`}>
         <Link to="/" onClick={() => pathname === '/' && window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="InuaHub home">
-          <Logo size={scrolled ? 'md' : 'lg'} />
+          <Logo size={scrolled ? 'lg' : 'xl'} />
         </Link>
 
         <nav aria-label="Main" className={`hidden lg:flex items-center gap-1.5 px-1.5 py-1 rounded-full border transition-colors ${

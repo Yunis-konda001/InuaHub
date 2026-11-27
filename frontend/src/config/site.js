@@ -1,5 +1,5 @@
 import {
-  Accessibility, BookOpen, Building2, ChartNoAxesColumn, CircleHelp, Compass, GraduationCap, Handshake, Info, ListOrdered, Newspaper, ShieldCheck, Sparkles, Target, UsersRound, Mountain,
+  Accessibility, BookOpen, Building2, ChartNoAxesColumn, CircleHelp, Compass, GraduationCap, Handshake, Info, ListOrdered, Newspaper, Sparkles, Target, UsersRound, Mountain,
 } from 'lucide-react';
 
 // ─────────────────────────────────────────────────────────────
@@ -7,8 +7,8 @@ import {
 //  Edit this file to change what appears in the footer.
 // ─────────────────────────────────────────────────────────────
 export const SITE = {
-  contactEmail: 'hello.InuaHub@gmail.com',
-  partnersEmail: 'hello.InuaHub@gmail.com',
+  contactEmail: 'kkonda@elimishakakuma.org',
+  partnersEmail: 'kkonda@elimishakakuma.org',
 
   // Leave phone empty ('') to hide it.
   phone: '',                      // e.g. '+254 700 000 000'
@@ -43,7 +43,6 @@ export const NAV_ITEMS = [
       { to: '/tools', label: 'All free tools', icon: Sparkles },
       { to: '/next-step', label: 'See your options (KCSE results)', icon: Compass },
       { to: '/universities', label: 'Universities & colleges', icon: Building2 },
-      { to: '/scam-check', label: 'Scholarship scam checker', icon: ShieldCheck },
       { to: '/fellowships', label: 'Fellowships & summits', icon: Mountain },
     ],
   },

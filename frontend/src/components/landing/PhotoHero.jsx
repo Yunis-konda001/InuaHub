@@ -49,7 +49,7 @@ export default function PhotoHero() {
             From Kakuma<br />to your next classroom.
           </h1>
           <p className="mt-5 text-base sm:text-lg text-white max-w-[44ch] [text-shadow:0_1px_10px_rgba(0,0,0,0.3)]">
-            Free English and computer skills, KCSE-to-campus guidance, real scholarships, scam checks and mentors — built for students in Kakuma Refugee Camp who want a path beyond secondary school.
+            Free English and computer skills, KCSE-to-campus guidance, real scholarships and mentors — built for students in Kakuma Refugee Camp who want a path beyond secondary school.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             {user ? (

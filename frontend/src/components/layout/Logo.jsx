@@ -1,8 +1,8 @@
 // InuaHub logo — transparent PNG (no white box). Used in nav, sidebar, footer, auth, etc.
 const HEIGHTS = {
-  plain: { sm: 'h-11', md: 'h-14', lg: 'h-[4.5rem]', xl: 'h-24' },
-  tagline: { sm: 'h-12', md: 'h-16', lg: 'h-20', xl: 'h-28' },
-  mark: { sm: 'h-10', md: 'h-12', lg: 'h-14', xl: 'h-16' },
+  plain: { sm: 'h-12', md: 'h-16', lg: 'h-[5.25rem]', xl: 'h-28' },
+  tagline: { sm: 'h-14', md: 'h-[4.5rem]', lg: 'h-24', xl: 'h-32' },
+  mark: { sm: 'h-11', md: 'h-14', lg: 'h-16', xl: 'h-[4.5rem]' },
 };
 
 export default function Logo({ light = false, tagline = false, markOnly = false, size = 'md', className = '' }) {
@@ -14,7 +14,7 @@ export default function Logo({ light = false, tagline = false, markOnly = false,
       <img
         src={src}
         alt="InuaHub"
-        className={`${h} w-auto max-w-none object-contain object-left select-none transition-[height] duration-300 bg-transparent ${light ? 'brightness-110' : ''}`}
+        className={`${h} w-auto max-w-none object-contain object-left select-none transition-[height] duration-300 bg-transparent drop-shadow-[0_2px_10px_rgba(0,0,0,0.35)] ${light ? 'brightness-125 contrast-125' : 'brightness-110 contrast-110'}`}
         draggable="false"
       />
     </span>

@@ -1,5 +1,5 @@
 import {
-  BookOpen, Building2, CalendarDays, Compass, ShieldCheck, ChartLine, Globe, GraduationCap, HeartHandshake, LayoutDashboard, Megaphone, MessagesSquare, Newspaper, Sparkles, UserRound, UsersRound,
+  BookOpen, Building2, CalendarDays, Compass, ChartLine, Globe, GraduationCap, HeartHandshake, LayoutDashboard, Megaphone, MessagesSquare, Newspaper, Sparkles, UserRound, UsersRound,
 } from 'lucide-react';
 
 // InuaHub has three dashboards, one per role. Each role has its own home page and sidebar.
@@ -19,7 +19,6 @@ export const ROLE_NAV = {
     { to: '/mentorship', label: 'Find a mentor', icon: HeartHandshake },
     { to: '/messages', label: 'Messages', icon: MessagesSquare, badge: 'messages' },
     { to: '/ai', label: 'InuaHub AI', icon: Sparkles },
-    { to: '/safety', label: 'Scam checker', icon: ShieldCheck },
     { to: '/profile', label: 'Profile', icon: UserRound },
   ],
   mentor: [

@@ -20,14 +20,12 @@ const Article = lazy(() => import('./pages/public/News').then((m) => ({ default:
 const Terms = lazy(() => import('./pages/public/Legal').then((m) => ({ default: m.Terms })));
 const Privacy = lazy(() => import('./pages/public/Legal').then((m) => ({ default: m.Privacy })));
 
-// Free tools (public): S6 options, university directory, scam checker, teacher letter upload
+// Free tools (public): S6 options, university directory, teacher letter upload
 const ToolsOverview = lazy(() => import('./pages/tools/ToolsOverview'));
 const NextStepPublic = lazy(() => import('./pages/tools/NextStep'));
 const MyOptions = lazy(() => import('./pages/tools/NextStep').then((m) => ({ default: m.MyOptions })));
 const UniversityList = lazy(() => import('./pages/tools/Universities'));
 const UniversityPage = lazy(() => import('./pages/tools/Universities').then((m) => ({ default: m.UniversityPage })));
-const ScamCheckPublic = lazy(() => import('./pages/tools/ScamCheck'));
-const ScamCheckDashboard = lazy(() => import('./pages/tools/ScamCheck').then((m) => ({ default: m.ScamCheckDashboard })));
 const Fellowships = lazy(() => import('./pages/tools/Fellowships'));
 const LetterRespond = lazy(() => import('./pages/tools/LetterRespond'));
 
@@ -144,7 +142,6 @@ export default function App() {
         <Route path="/next-step" element={<NextStepPublic />} />
         <Route path="/universities" element={<UniversityList />} />
         <Route path="/universities/:slug" element={<UniversityPage />} />
-        <Route path="/scam-check" element={<ScamCheckPublic />} />
         <Route path="/fellowships" element={<Fellowships />} />
         <Route path="/letters/:token" element={<LetterRespond />} />
 
@@ -175,7 +172,6 @@ export default function App() {
           <Route path="/mentorship/sessions/:id/cancel" element={<CancelSession />} />
           <Route path="/ai" element={<InukaAI />} />
           <Route path="/options" element={<MyOptions />} />
-          <Route path="/safety" element={<ScamCheckDashboard />} />
         </Route>
 
         {/* Messages between students and mentors */}

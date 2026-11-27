@@ -17,7 +17,7 @@ export default function ToolsSection() {
       <div className="max-w-[1200px] mx-auto px-5">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <SectionHeading label="Free tools" title="Plan your next step with confidence"
-            intro="Six simple tools that help you choose where to study, avoid scams, prepare strong applications and prove your skills. All free." />
+            intro="Simple tools that help you choose where to study, prepare strong applications and prove your skills. All free." />
           <Link to="/tools" className="mb-10 inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:text-accent-hover">
             See how each tool works<ArrowRight size={15} aria-hidden="true" />
           </Link>

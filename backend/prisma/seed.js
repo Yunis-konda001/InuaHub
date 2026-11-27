@@ -119,16 +119,13 @@ async function seedHomeContent() {
     console.log(`✓ ${rows.length} ${label}`);
   };
   await fill('tip', home.tips, 'tips');
-  await fill('faqItem', home.faq, 'FAQ items');
-  // Questions added after launch: inserted once (matched by question), so existing websites get them too.
-  let newFaq = 0;
-  for (const f of home.faqAdditions || []) {
-    if (await prisma.faqItem.findFirst({ where: { question: f.question } })) continue;
-    const last = await prisma.faqItem.aggregate({ _max: { orderIndex: true } });
-    await prisma.faqItem.create({ data: { ...f, orderIndex: (last._max.orderIndex ?? -1) + 1 } });
-    newFaq += 1;
-  }
-  if (newFaq) console.log(`✓ ${newFaq} new FAQ items`);
+  // FAQ: always replace so Kakuma/Kalobeyei copy in home.json shows on reseed.
+  const faqRows = [...home.faq, ...(home.faqAdditions || [])];
+  await prisma.faqItem.deleteMany({});
+  await prisma.faqItem.createMany({
+    data: faqRows.map((r, i) => ({ ...r, orderIndex: i })),
+  });
+  console.log(`✓ ${faqRows.length} FAQ items`);
   // Team: always replace with the current co-founders from home.json (so reseed updates the live site).
   await prisma.teamMember.deleteMany({});
   await prisma.teamMember.createMany({

@@ -44,39 +44,39 @@
   "faq": [
     {
       "question": "Is InuaHub really free?",
-      "answer": "Yes. All courses, scholarship listings, the document vault and InuaHub AI are free for students, and will stay free."
+      "answer": "Yes. All courses, scholarship listings, the document vault, mentorship and InuaHub AI are free for students in Kakuma and Kalobeyei, and will stay free."
     },
     {
       "question": "Who can use InuaHub?",
-      "answer": "InuaHub is made for young people who finished secondary school in Kakuma refugee cam and kalobeyei, and for refugee and displaced youth. Everyone is welcome to learn from the courses."
+      "answer": "InuaHub is built for Form 4 leavers and secondary school students in Kakuma Refugee Camp and Kalobeyei Settlement. If you live or study there and want help with English, computer skills, scholarships or university applications, this platform is for you."
     },
     {
-      "question": "Do I need to be a refugee to use InuaHub?",
-      "answer": "No. InuaHub is for all high school graduates. If you are a refugee, you can choose to tell us so we can show you scholarships made for refugees. This is optional and private."
+      "question": "I live in Kalobeyei. Can I use InuaHub too?",
+      "answer": "Yes. InuaHub serves both Kakuma Refugee Camp and Kalobeyei Settlement. The courses, scholarships, mentors and tools are the same for students in both places."
     },
     {
-      "question": "Does InuaHub send my application to universities?",
-      "answer": "No. You always apply on the official scholarship or university website. InuaHub helps you find opportunities, prepare your documents and skills, and track your applications."
+      "question": "Does InuaHub send my application to universities or colleges?",
+      "answer": "No. You always apply on the official university, college or scholarship website. InuaHub helps you find opportunities, prepare your documents and skills, and track your applications."
     },
     {
       "question": "Can InuaHub guarantee that I get a scholarship?",
-      "answer": "No one can guarantee a scholarship. InuaHub helps you prepare the strongest possible application. Be careful of anyone who promises a guaranteed scholarship for money."
+      "answer": "No one can guarantee a scholarship. InuaHub helps Form 4 leavers in Kakuma and Kalobeyei prepare the strongest possible application. Be careful of anyone who promises a guaranteed scholarship for money."
     },
     {
       "question": "Who can see my documents?",
-      "answer": "Only you. Documents in your vault are private to your account. InuaHub does not share them with anyone."
+      "answer": "Only you. Documents in your vault are private to your account. InuaHub does not share them with mentors, other students or outside organisations."
     },
     {
       "question": "Can I use InuaHub on my phone or with slow internet?",
-      "answer": "Yes. InuaHub is designed for phones and slow connections. Pages load in small pieces and lessons are mostly text, with an option to listen."
+      "answer": "Yes. InuaHub is designed for phones and slow connections common in Kakuma and Kalobeyei. Pages load in small pieces and lessons are mostly text, with an option to listen."
     },
     {
-      "question": "Does InuaHub provide an English certificate accepted instead of IELTS, DET, or TOEFL?",
-      "answer": "No, most scholarships require an official English test."
+      "question": "Does InuaHub provide an English certificate accepted instead of IELTS, DET or TOEFL?",
+      "answer": "No. Most scholarships and universities require an official English test. Your InuaHub certificate shows your learning progress, but always check what each programme accepts."
     },
     {
       "question": "How can I become a mentor?",
-      "answer": "Create an account and choose “I am a mentor”. The InuaHub team reviews every mentor profile before students can book sessions."
+      "answer": "Create an account and choose “I am a mentor”. Mentors who have succeeded with scholarships themselves can support Form 4 leavers in Kakuma and Kalobeyei. The InuaHub team reviews every mentor profile before students can book sessions."
     }
   ],
   "posts": [
@@ -87,7 +87,7 @@
       "coverEmoji": "🗂️",
       "readMinutes": 4,
       "excerpt": "Most applications ask for the same core documents. Prepare them once, and every application becomes faster.",
-      "contentHtml": "<p>Every scholarship is different, but most of them ask for the same core documents. If you prepare these once, carefully, every new application becomes much faster.</p><h3>The documents almost every application needs</h3><ul><li><strong>National ID or passport.</strong> Check the expiry date. Some programmes need a passport that is valid for your whole study period.</li><li><strong>S4, S5 and S6 reports.</strong> Official results, with the school stamp.</li><li><strong>School leaving certificate or diploma.</strong></li><li><strong>A recent passport-size photo</strong>, as a digital JPG or PNG.</li><li><strong>A personal statement or motivation letter</strong>, typed and saved as a PDF.</li><li><strong>Proof of refugee status</strong>, if you are a refugee: for example your UNHCR card or refugee ID.</li></ul><h3>Documents some scholarships ask for</h3><ul><li>An English test certificate (IELTS, TOEFL or similar)</li><li>Two letters of recommendation</li><li>A birth certificate</li><li>A medical certificate</li><li>Proof of financial need</li></ul><h3>How to scan them well</h3><p>Use a scanner app on your phone to save each document as a PDF. Put the paper on a dark, flat surface in good light. Check that every word is readable before you save it.</p><p>Give each file a clear name, like <em>Aline-Uwase-S6-Report.pdf</em>. Admissions officers see thousands of files; a clear name helps them, and helps you.</p><h3>Keep them in one place</h3><p>Upload your documents to your InuaHub vault. When you click <strong>Apply now</strong> on a scholarship, InuaHub shows you which documents you already have and which ones are missing.</p>"
+      "contentHtml": "<p>Every scholarship is different, but most of them ask for the same core documents. If you prepare these once, carefully, every new application becomes much faster.</p><h3>The documents almost every application needs</h3><ul><li><strong>National ID or passport.</strong> Check the expiry date. Some programmes need a passport that is valid for your whole study period.</li><li><strong>Form 1–Form 4 / KCSE reports.</strong> Official results, with the school stamp.</li><li><strong>School leaving certificate or KCSE certificate.</strong></li><li><strong>A recent passport-size photo</strong>, as a digital JPG or PNG.</li><li><strong>A personal statement or motivation letter</strong>, typed and saved as a PDF.</li><li><strong>Proof of refugee status</strong>, if you are a refugee: for example your UNHCR card or refugee ID.</li></ul><h3>Documents some scholarships ask for</h3><ul><li>An English test certificate (IELTS, TOEFL or similar)</li><li>Two letters of recommendation</li><li>A birth certificate</li><li>A medical certificate</li><li>Proof of financial need</li></ul><h3>How to scan them well</h3><p>Use a scanner app on your phone to save each document as a PDF. Put the paper on a dark, flat surface in good light. Check that every word is readable before you save it.</p><p>Give each file a clear name, like <em>Yunis-Komi-KCSE-Certificate.pdf</em>. Admissions officers see thousands of files; a clear name helps them, and helps you.</p><h3>Keep them in one place</h3><p>Upload your documents to your InuaHub vault. When you click <strong>Apply now</strong> on a scholarship, InuaHub shows you which documents you already have and which ones are missing.</p>"
     },
     {
       "slug": "personal-statement-that-sounds-like-you",
@@ -114,7 +114,7 @@
       "coverEmoji": "🌱",
       "readMinutes": 2,
       "excerpt": "InuaHub is a free platform to learn English and computer skills, find scholarships and prepare your applications.",
-      "contentHtml": "<p><strong>Inua</strong> means <em>rise up</em> in Kiswahili. That is our mission: to help African high school graduates and refugee youth rise through education.</p><h3>What you can do today</h3><ul><li>Take free <strong>English</strong> and <strong>computer skills</strong> courses, with short lessons and quizzes.</li><li>Search <strong>scholarships</strong> in Africa and worldwide, and filter for refugee-friendly programmes.</li><li>Keep your documents in a private <strong>vault</strong>, and see what is missing before you apply.</li><li>Track your <strong>progress</strong>, streaks, badges and certificates.</li></ul><h3>Coming soon</h3><p>Mentor booking and InuaHub AI, your 24/7 learning guide, are being built now.</p><p>InuaHub is free, and will stay free for students. Create your account and take your first lesson today.</p>"
+      "contentHtml": "<p><strong>Inua</strong> means <em>rise up</em> in Kiswahili. That is our mission: to help Form 4 leavers and youth in Kakuma Refugee Camp and Kalobeyei Settlement rise through education.</p><h3>What you can do today</h3><ul><li>Take free <strong>English</strong> and <strong>computer skills</strong> courses, with short lessons and quizzes.</li><li>Search <strong>scholarships</strong> and pathways to universities and colleges, including refugee-friendly programmes.</li><li>Keep your documents in a private <strong>vault</strong>, and see what is missing before you apply.</li><li>Track your <strong>progress</strong>, streaks, badges and certificates.</li></ul><p>InuaHub is free, and will stay free for students in Kakuma and Kalobeyei. Create your account and take your first lesson today.</p>"
     }
   ],
   "team": [
@@ -163,16 +163,16 @@
   ],
   "faqAdditions": [
     {
-      "question": "Can InuaHub show which universities I qualify for with my form 4 results?",
-      "answer": "Yes. Open “See your options”, choose your combination and type your grades. You will see the degrees and diplomas where you meet the minimum, the ones you almost meet (with the exact gap), matching scholarships, and second-chance paths if your marks are low. It is free and works without an account.type your own results, and you should always confirm requirements on the university's website."
+      "question": "Can InuaHub show which universities or colleges I qualify for with my Form 4 / KCSE results?",
+      "answer": "Yes. Open “See your options” and type your Form 4 / KCSE grades. You will see universities and colleges where you meet the minimum, ones you almost meet (with the exact gap), and matching scholarships. It is free and works without an account. Always confirm requirements on the official university or college website before you apply."
     },
     {
-      "question": "What does InuaHub offer students with disabilities?",
-      "answer": "Every page can be made easier to use: bigger text, high contrast, an easy-to-read font, read aloud and stopped animations (the accessibility button at the top). You can speak instead of typing, read transcripts of lesson audio, get extra time in final exams, and filter scholarships and universities that support students with disabilities. Sharing a disability is optional and private."
+      "question": "What does InuaHub offer students with disabilities in Kakuma and Kalobeyei?",
+      "answer": "Every page can be made easier to use: bigger text, high contrast, an easy-to-read font, read aloud and stopped animations (the accessibility button at the top). You can speak instead of typing, read transcripts of lesson audio, get extra time in final exams, and filter scholarships, universities and colleges that support students with disabilities. Sharing a disability is optional and private."
     },
     {
       "question": "How do I get recommendation letters from my teachers?",
-      "answer": "Go to Profile → Letters and press “Ask a teacher”. Your teacher receives an email with a link to upload the letter, without creating an account. The letter is saved in your documents and you can follow its status and send a reminder."
+      "answer": "Go to Profile → Letters and press “Ask a teacher”. Your teacher in Kakuma or Kalobeyei receives an email with a link to upload the letter, without creating an account. The letter is saved in your documents and you can follow its status and send a reminder."
     }
   ]
 }

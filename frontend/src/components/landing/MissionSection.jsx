@@ -36,8 +36,8 @@ export default function MissionSection() {
           </h2>
           <p className="mt-5 text-ink-soft">
             In Kakuma, secondary schools are overcrowded, learning materials are scarce, and only a tiny share of Form 4
-            candidates score the C+ needed for Kenyan university entry. Girls face extra barriers. After school, students
-            still struggle to find trusted scholarships, prepare documents, and avoid fake “award” messages — often with
+            candidates score the C+ needed for university entry. Girls face extra barriers. After school, students
+            still struggle to find trusted scholarships, mentorship guidance, prepare documents, refugee-friendly tailored video tutorials and avoid fake “award” messages — often with
             only a phone and slow internet.
           </p>
           <p className="mt-4 text-ink-soft">

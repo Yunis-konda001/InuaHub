@@ -46,10 +46,10 @@ export default function PhotoHero() {
       <div className="w-full max-w-[1200px] mx-auto px-5 pt-28 pb-36 md:pt-32 md:pb-44">
         <div className="hero-copy max-w-[620px]">
           <h1 className="text-white text-[2.2rem] sm:text-5xl lg:text-[3.3rem] font-bold leading-[1.15] [text-shadow:0_2px_16px_rgba(0,0,0,0.25)]">
-            From Kakuma<br />to your next classroom.
+            Beyond Form 4<br />Beyond Kakuma.
           </h1>
           <p className="mt-5 text-base sm:text-lg text-white max-w-[44ch] [text-shadow:0_1px_10px_rgba(0,0,0,0.3)]">
-            Free English and computer skills, KCSE-to-campus guidance, real scholarships and mentors — built for students in Kakuma Refugee Camp who want a path beyond secondary school.
+          Thousands of students compete for a handful of scholarships in Kakuma. You shouldn't have to navigate that alone. Get one free platform built for low bandwidth and shared phones — with verified opportunities, free prep courses, secure document storage, and direct access to alumni mentors.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             {user ? (

@@ -5,6 +5,7 @@ const TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 const MAX = 3 * 1024 * 1024;
 
 // Profile photo with a round preview. Checks type and size before upload.
+// The profile photo is optional and is used to identify the user.
 export default function PhotoPicker({ file, onChange, required, error, label = 'Profile photo' }) {
   const id = useId();
   const [preview, setPreview] = useState(null);

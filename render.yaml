@@ -1,4 +1,4 @@
-# Render Blueprint for the INUKA backend (free plan). See HOSTING.md.
+# Render Blueprint for the inuahub backend (free plan). See HOSTING.md.
 # Secrets marked "sync: false" are typed in the Render dashboard, never committed.
 services:
   - type: web

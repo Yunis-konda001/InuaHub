@@ -2,12 +2,17 @@ import { PrismaClient } from '@prisma/client';
 import { PrismaPg } from '@prisma/adapter-pg';
 import pg from 'pg';
 
-// Render / Neon remote Postgres needs SSL. Local Postgres usually does not.
 const url = process.env.DATABASE_URL || '';
-const remote = /render\.com|neon\.tech|sslmode=require/i.test(url);
+
+// Render External URLs (*.render.com) need SSL.
+// Render Internal URLs (host like dpg-xxxx-a) usually do not.
+const isLocal = /localhost|127\.0\.0\.1/i.test(url);
+const needsSsl = !isLocal && (/render\.com|neon\.tech|sslmode=require|amazonaws\.com/i.test(url));
+
 const pool = new pg.Pool({
-  connectionString: url,
-  ...(remote ? { ssl: { rejectUnauthorized: false } } : {}),
+  connectionString: url || undefined,
+  connectionTimeoutMillis: 15_000,
+  ...(needsSsl ? { ssl: { rejectUnauthorized: false } } : {}),
 });
 
 const adapter = new PrismaPg(pool);

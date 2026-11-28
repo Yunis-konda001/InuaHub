@@ -69,16 +69,17 @@ app.use(cookieParser());
 app.use('/api', generalLimiter);
 
 app.get('/api/health', async (req, res) => {
+  // deployCheck proves which git build is live (if you still see no deployCheck, Render is on old code)
+  const deployCheck = 'v3-2026-11-27';
   const hasDbUrl = Boolean(process.env.DATABASE_URL);
   let db = 'unknown';
   try {
-    const { prisma } = await import('./src/lib/prisma.js');
     await prisma.$queryRaw`SELECT 1`;
     db = 'up';
   } catch (err) {
     db = `down:${err?.code || err?.message || 'error'}`;
   }
-  res.status(db === 'up' ? 200 : 503).json({ ok: db === 'up', service: 'inuka-api', hasDbUrl, db });
+  res.status(db === 'up' ? 200 : 503).json({ ok: db === 'up', service: 'inuka-api', deployCheck, hasDbUrl, db });
 });
 app.use('/api', optionsRoutes); // /api/options…, /api/public/universities…
 app.use('/api', toolRoutes); // scam check, certificate verify, recommendation letters

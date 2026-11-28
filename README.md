@@ -80,11 +80,11 @@ Email verification is off in development (`REQUIRE_EMAIL_VERIFICATION=false`).
 ## What works today
 
 - Free course: **Writing for Scholarships** (personal statement, motivation letters, emails)
-- Scholarship list (~5 seeded) with save / readiness helpers
+- Scholarships, only a few listed now
 - KCSE / Form 4 “See your options” tool → universities and colleges
 - Document vault and recommendation-letter requests
-- Mentorship browse / messaging flow
-- InuaHub AI helper (basic mode without an API key; fuller answers if a free Gemini/Groq key is set)
+- Mentorship browse, messaging and booking meetings
+- InuaHub AI helper basic mode without an API key
 - Landing page, FAQ, team, and guides focused on Kakuma & Kalobeyei
 
 ## Known limitations
@@ -99,7 +99,7 @@ Email verification is off in development (`REQUIRE_EMAIL_VERIFICATION=false`).
 
 - **Phones first** — simple pages, mostly text lessons, works on shared devices  
 - **Weak internet** — light loads, local photos, no heavy Unsplash dependency on the landing page  
-- **Kakuma / Kalobeyei only (for now)** — Form 4 / KCSE language, universities and colleges (not TVET-focused)  
+- **Kakuma / Kalobeyei only (for now)** — Form 4 / KCSE language, universities and colleges focused  
 - **Mentor gap** — connect students with people who already succeeded with scholarships  
 - **Trust** — apply only on official sites; InuaHub prepares, it does not submit applications for you  
 

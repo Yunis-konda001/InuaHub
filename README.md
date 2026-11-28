@@ -12,7 +12,7 @@
 
 ---
 
-## Where to start (for judges)
+## Where to start
 
 1. Follow **Setup** below and open the frontend URL.
 2. Sign in with the **student test account**.
@@ -63,23 +63,12 @@ npm run dev:frontend
 
 ---
 
-## Test accounts
-
-| Role    | Email             | Password    |
-|---------|-------------------|-------------|
-| Student | `student@inuka.app` | `ChangeMe123` |
-| Mentor  | `mentor@inuka.app`  | `ChangeMe123` |
-| Admin   | `admin@inuka.app`   | `ChangeMe123` |
-
-Email verification is off in development (`REQUIRE_EMAIL_VERIFICATION=false`).
-
-> Do not put real passwords, API keys, or private participant data in this repo.
-
 ---
 
 ## What works today
 
-- Free course: **Writing for Scholarships** (personal statement, motivation letters, emails)
+- Free course: **Writing for Scholarships** (personal statement, motivation letters## Test accounts
+, emails)
 - Scholarships, only a few listed now
 - KCSE / Form 4 “See your options” tool → universities and colleges
 - Document vault and recommendation-letter requests

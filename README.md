@@ -8,7 +8,7 @@
 
 **Problem.** In Kakuma, secondary schools are overcrowded, learning materials are scarce, and only 2% of Form 4 candidates score the C+ needed for university entry. Girls face extra barriers, making up just 24% of secondary enrollment. Yet even those few who qualify are stuck: they compete for a handful of local scholarships, with some students waiting up to five years without securing one. Limited exposure means they struggle to find trusted opportunities or alumni willing to offer mentorship. Many lack personal phones or laptops, making document management a nightmare. There are no refugee-friendly tutorials to guide them through specific university applications, and even getting recommendation letters from teachers remains a major hurdle.
 
-**Solution.** InuaHub is a free web app that helps students learn English and computer skills, match scholarships to their profile and KCSE results, keep documents in one private vault, ask mentors who already won scholarships, request recommendation letters, and get guidance from InuaHub AI — designed for phones and weak connectivity.
+**Solution.** With InuaHub we will connect students with mentors who have already won scholarships, keep your documents safe in a private vault, and match you to opportunities based on your KCSE scores. We also provide refugee-friendly video tutorials for every application, an AI helper for instant support, and tools to simplify recommendation letters, plus a list of valuable fellowships and summits if that is your path
 
 ---
 

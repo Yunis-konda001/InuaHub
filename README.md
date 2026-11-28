@@ -12,6 +12,14 @@
 
 ---
 
+## current deployment
+
+Public URL: https://inua-hub.vercel.app/
+
+1. Frontend - Vercel
+2. Backend - Render 
+3. Database - Render
+
 ## Where to start
 
 1. Follow **Setup** below and open the frontend URL.

@@ -1,3 +1,4 @@
+// full control of the profile photo
 import { useState } from 'react';
 import { Alert, Button, Card } from '../ui';
 import Avatar from '../ui/Avatar';

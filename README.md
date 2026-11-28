@@ -89,12 +89,9 @@ Email verification is off in development (`REQUIRE_EMAIL_VERIFICATION=false`).
 
 ## Known limitations
 
-- Content is intentionally small for the hackathon (1 course, ~5 scholarships)
-- Some university entry data may be sample until verified with each institution
-- Full AI answers need a free `AI_API_KEY` in `backend/.env` (optional)
-- Google sign-in needs Google OAuth credentials (optional)
-- Emails print to the terminal in development unless SMTP is configured
-- Built and tested primarily for Chrome / Edge on desktop and phone browsers
+- There are only few contents now because of the timeline.
+- We only got a few metors willing to help contribute in solving this issue.
+- We only managed to do one full tutorial guideline video
 
 ---
 

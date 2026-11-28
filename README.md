@@ -112,9 +112,9 @@ Email verification is off in development (`REQUIRE_EMAIL_VERIFICATION=false`).
 
 | Layer    | Stack                                      |
 |----------|--------------------------------------------|
-| Frontend | React 19, Vite, Tailwind CSS 4             |
-| Backend  | Node.js, Express 5                         |
-| Database | PostgreSQL + Prisma 6                      |
+| Frontend | React, Vite, Tailwind CSS              |
+| Backend  | Node.js, Express                          |
+| Database | PostgreSQL + Prisma                       |
 
 ---
 
@@ -134,7 +134,7 @@ Partner context: **Elimisha Kakuma**
 ## What’s next
 
 1. More courses and verified Kakuma-relevant scholarships  
-2. Deeper offline / low-bandwidth support  
+2. low-bandwidth support  
 3. More mentors from Kakuma alumni pathways (WUSC, DAFI, Elimu, and others)  
 4. Pilot with a small Form 4 cohort in Kakuma / Kalobeyei  
 

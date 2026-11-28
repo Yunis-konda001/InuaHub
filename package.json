@@ -2,7 +2,7 @@
   "name": "inuka",
   "private": true,
   "version": "0.1.0",
-  "description": "InuaHub — Rise. Learn. Succeed.",
+  "description": "InuaHub — Lift. Learn. Succeed.",
   "scripts": {
     "install:all": "npm install --prefix backend && npm install --prefix frontend",
     "db:setup": "npm run db:setup --prefix backend",
